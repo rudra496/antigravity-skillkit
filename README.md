@@ -124,7 +124,7 @@ agyskill export . --target cursor -o .cursor/rules/skillkit.mdc   # also: windsu
 Drop [`action.yml`](action.yml) into any repository to gate skills, plugins, and agent configs in CI (and emit SARIF 2.1.0 + step summaries):
 
 ```yaml
-- uses: rudra496/antigravity-skillkit@v0.4.0
+- uses: rudra496/antigravity-skillkit@v0.4.1
   with:
     path: .
     fail-on: high

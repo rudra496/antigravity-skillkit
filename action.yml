@@ -1,5 +1,5 @@
 name: 'antigravity-skillkit (agyskill)'
-description: 'Offline Rust security scanner, Unicode sanitizer, SHA-256 lockfile verifier & SkillBloat auditor for AI agent skills (SKILL.md).'
+description: 'Offline Rust scanner, Unicode sanitizer, SHA-256 lockfile verifier & SkillBloat auditor for AI agent skills.'
 author: 'Rudra Sarker'
 branding:
   icon: 'shield'
