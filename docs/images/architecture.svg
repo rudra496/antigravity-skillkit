@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 260" role="img" aria-label="antigravity-skillkit architecture diagram">
+  <rect width="1120" height="260" rx="14" fill="#0B1120"/>
+  <g font-family="system-ui,Segoe UI,sans-serif">
+    <rect x="28" y="44" width="236" height="172" rx="12" fill="#111C35" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="146" y="78" fill="#7DD3FC" font-size="15" font-weight="700" text-anchor="middle">1. GUARD &amp; AUDIT</text>
+    <text x="146" y="108" fill="#E2E8F0" font-size="13" text-anchor="middle">agyskill audit (Rust)</text>
+    <text x="146" y="132" fill="#94A3B8" font-size="12" text-anchor="middle">Prompt injection · Unicode</text>
+    <text x="146" y="152" fill="#94A3B8" font-size="12" text-anchor="middle">Droppers · Lethal Trifecta</text>
+    <text x="146" y="182" fill="#34D399" font-size="12" text-anchor="middle">PreToolUse guard_hook.js</text>
+
+    <path d="M270 130 L312 130" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arr)"/>
+
+    <rect x="318" y="44" width="236" height="172" rx="12" fill="#111C35" stroke="#22D3EE" stroke-width="1.5"/>
+    <text x="436" y="78" fill="#67E8F9" font-size="15" font-weight="700" text-anchor="middle">2. BUDGET &amp; ML ROUTE</text>
+    <text x="436" y="108" fill="#E2E8F0" font-size="13" text-anchor="middle">budget · collide · eval</text>
+    <text x="436" y="132" fill="#94A3B8" font-size="12" text-anchor="middle">BM25 + TF-IDF + Naive Bayes</text>
+    <text x="436" y="152" fill="#94A3B8" font-size="12" text-anchor="middle">Strict Leave-One-Out CV</text>
+    <text x="436" y="182" fill="#67E8F9" font-size="12" text-anchor="middle">Stops SkillBloat &amp; collisions</text>
+
+    <path d="M560 130 L602 130" stroke="#22D3EE" stroke-width="2.5" marker-end="url(#arr)"/>
+
+    <rect x="608" y="44" width="236" height="172" rx="12" fill="#111C35" stroke="#34D399" stroke-width="1.5"/>
+    <text x="726" y="78" fill="#6EE7B7" font-size="15" font-weight="700" text-anchor="middle">3. 80/20 SKILL PROFILES</text>
+    <text x="726" y="108" fill="#E2E8F0" font-size="13" text-anchor="middle">12 universal SKILL.md</text>
+    <text x="726" y="132" fill="#94A3B8" font-size="12" text-anchor="middle">core · ml · security · all</text>
+    <text x="726" y="152" fill="#94A3B8" font-size="12" text-anchor="middle">sast_audit.py · ml_metrics.py</text>
+    <text x="726" y="182" fill="#6EE7B7" font-size="12" text-anchor="middle">install.ps1 &amp; install.sh</text>
+
+    <path d="M850 130 L892 130" stroke="#34D399" stroke-width="2.5" marker-end="url(#arr)"/>
+
+    <rect x="898" y="44" width="194" height="172" rx="12" fill="#0F2942" stroke="#94A3B8" stroke-width="1.5"/>
+    <text x="995" y="78" fill="#F8FAFC" font-size="15" font-weight="700" text-anchor="middle">4. ANY AGENT</text>
+    <text x="995" y="110" fill="#7DD3FC" font-size="13" text-anchor="middle">Antigravity IDE</text>
+    <text x="995" y="134" fill="#CBD5E1" font-size="12" text-anchor="middle">Claude Code · Codex</text>
+    <text x="995" y="156" fill="#CBD5E1" font-size="12" text-anchor="middle">Cursor · Windsurf</text>
+    <text x="995" y="184" fill="#FBBF24" font-size="12" text-anchor="middle">Gemini CLI · CI SARIF</text>
+  </g>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+</svg>

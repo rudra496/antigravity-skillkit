@@ -1,0 +1,17 @@
+# Rust build artifacts
+rust-cli/target/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / OS / editor noise
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+*.sarif
+.env
+.env.*

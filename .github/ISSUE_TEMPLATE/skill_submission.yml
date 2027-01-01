@@ -1,0 +1,22 @@
+name: Ecosystem entry / skill suggestion
+description: Propose a credited open-source repo for registry/ecosystem.json or a new 80/20 skill
+labels: [enhancement]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Upstream repository URL (if suggesting an ecosystem entry)
+      placeholder: https://github.com/org/repo
+  - type: input
+    id: license
+    attributes:
+      label: Verified SPDX license
+      placeholder: MIT / Apache-2.0 / BSD-3-Clause
+    validations:
+      required: true
+  - type: textarea
+    id: demand
+    attributes:
+      label: Why this belongs in the 20% that solves 80% of real workflows
+    validations:
+      required: true

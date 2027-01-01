@@ -1,0 +1,16 @@
+{
+  "skills": [
+    "./skills/skill-auditor",
+    "./skills/skill-router",
+    "./skills/systematic-debug",
+    "./skills/surgical-patch",
+    "./skills/tdd-ship",
+    "./skills/sast-audit",
+    "./skills/ml-eval-lab",
+    "./skills/rag-llm-architect",
+    "./skills/spec-plan-build",
+    "./skills/quality-gate",
+    "./skills/perf-profiler",
+    "./skills/artifact-safety-re"
+  ]
+}

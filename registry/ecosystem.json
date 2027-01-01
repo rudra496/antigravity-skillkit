@@ -1,0 +1,211 @@
+[
+  {
+    "repo": "morluto/rea",
+    "url": "https://github.com/morluto/rea",
+    "stars": 518565,
+    "verified_date": "2027-01-01",
+    "category": "security",
+    "license": "MIT",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Reverse engineer native, managed, Electron/JS, firmware, and web targets with MCP tooling (use only on authorized targets)."
+  },
+  {
+    "repo": "anthropics/skills",
+    "url": "https://github.com/anthropics/skills",
+    "stars": 214095,
+    "verified_date": "2027-01-01",
+    "category": "engineering",
+    "license": "CUSTOM/MIXED",
+    "license_note": "No root SPDX detected via GitHub API; inspect each skill directory LICENSE before redistributing.",
+    "commercial_safe": false,
+    "summary": "Public reference repository for the Agent Skills (SKILL.md) ecosystem."
+  },
+  {
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "stars": 177484,
+    "verified_date": "2027-01-01",
+    "category": "design",
+    "license": "MIT",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Multi-platform UI/UX design intelligence skill for coding agents."
+  },
+  {
+    "repo": "Graphify-Labs/graphify",
+    "url": "https://github.com/Graphify-Labs/graphify",
+    "stars": 167658,
+    "verified_date": "2027-01-01",
+    "category": "engineering",
+    "license": "Apache-2.0",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Deterministic AST codebase knowledge graph skill (no vector store required)."
+  },
+  {
+    "repo": "garrytan/gstack",
+    "url": "https://github.com/garrytan/gstack",
+    "stars": 146717,
+    "verified_date": "2027-01-01",
+    "category": "engineering",
+    "license": "MIT",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Review, QA, destructive-command guard, and evidence-backed PR workflows for coding agents."
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "url": "https://github.com/addyosmani/agent-skills",
+    "stars": 127739,
+    "verified_date": "2027-01-01",
+    "category": "engineering",
+    "license": "MIT",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Production-grade software engineering skills for AI coding agents."
+  },
+  {
+    "repo": "blader/humanizer",
+    "url": "https://github.com/blader/humanizer",
+    "stars": 86349,
+    "verified_date": "2027-01-01",
+    "category": "creator",
+    "license": "MIT",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Agent skill that strips common AI-writing fingerprints from prose."
+  },
+  {
+    "repo": "cathrynlavery/diagram-design",
+    "url": "https://github.com/cathrynlavery/diagram-design",
+    "stars": 85025,
+    "verified_date": "2027-01-01",
+    "category": "design",
+    "license": "MIT",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Editorial HTML + SVG diagrams across 54 types without Mermaid defaults."
+  },
+  {
+    "repo": "K-Dense-AI/scientific-agent-skills",
+    "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+    "stars": 62321,
+    "verified_date": "2027-01-01",
+    "category": "research",
+    "license": "MIT",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Scientific computing and research agent skills library."
+  },
+  {
+    "repo": "lemomo-ai/lemo-opuscar",
+    "url": "https://github.com/lemomo-ai/lemo-opuscar",
+    "stars": 34947,
+    "verified_date": "2027-01-01",
+    "category": "creator",
+    "license": "NOASSERTION",
+    "license_note": "Mixed license: code is MIT, Markdown docs are CC BY-NC 4.0 (non-commercial). Verify before commercial use.",
+    "commercial_safe": false,
+    "summary": "Pure-code short film style library (no video generation API required)."
+  },
+  {
+    "repo": "NVIDIA/SkillSpector",
+    "url": "https://github.com/NVIDIA/SkillSpector",
+    "stars": 31412,
+    "verified_date": "2027-01-01",
+    "category": "security",
+    "license": "Apache-2.0",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Security scanner for AI agent skills detecting prompt injection, exfiltration, and supply-chain risks."
+  },
+  {
+    "repo": "microsoft/SkillOpt",
+    "url": "https://github.com/microsoft/SkillOpt",
+    "stars": 20430,
+    "verified_date": "2027-01-01",
+    "category": "ml",
+    "license": "MIT",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Text-space optimizer that trains reusable natural-language skills via validation-gated updates."
+  },
+  {
+    "repo": "Jakeschincariol/instagram-agent-skill",
+    "url": "https://github.com/Jakeschincariol/instagram-agent-skill",
+    "stars": 15031,
+    "verified_date": "2027-01-01",
+    "category": "creator",
+    "license": "MIT",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "13 Instagram creator workflow skills with offline hook/caption/slop scoring scripts."
+  },
+  {
+    "repo": "Jakeschincariol/youtube-agent-skill",
+    "url": "https://github.com/Jakeschincariol/youtube-agent-skill",
+    "stars": 12820,
+    "verified_date": "2027-01-01",
+    "category": "creator",
+    "license": "MIT",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "11 YouTube scripting, packaging, retention, and chapter workflow skills."
+  },
+  {
+    "repo": "backnotprop/pstack",
+    "url": "https://github.com/backnotprop/pstack",
+    "stars": 10522,
+    "verified_date": "2027-01-01",
+    "category": "engineering",
+    "license": "MIT",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Rigorous AI-assisted engineering skills and principles for Claude, Codex, Pi, and Antigravity."
+  },
+  {
+    "repo": "tech-leads-club/agent-skills",
+    "url": "https://github.com/tech-leads-club/agent-skills",
+    "stars": 7332,
+    "verified_date": "2027-01-01",
+    "category": "engineering",
+    "license": "NOASSERTION",
+    "license_note": "Verify individual skill license notices in upstream repo before redistribution.",
+    "commercial_safe": false,
+    "summary": "Validated skill registry across Antigravity, Claude Code, Cursor, and Copilot."
+  },
+  {
+    "repo": "artemnovitckii/claude-animation-skills",
+    "url": "https://github.com/artemnovitckii/claude-animation-skills",
+    "stars": 4812,
+    "verified_date": "2027-01-01",
+    "category": "creator",
+    "license": "MIT",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Code-rendered Three.js, GSAP, Canvas, and Playwright animation skills (includes Windows setup.ps1)."
+  },
+  {
+    "repo": "snyk/agent-scan",
+    "url": "https://github.com/snyk/agent-scan",
+    "stars": 3422,
+    "verified_date": "2027-01-01",
+    "category": "security",
+    "license": "Apache-2.0",
+    "license_note": "",
+    "commercial_safe": true,
+    "summary": "Security scanner for AI agents, MCP servers, and agent skills."
+  },
+  {
+    "repo": "cisco-ai-defense/skill-scanner",
+    "url": "https://github.com/cisco-ai-defense/skill-scanner",
+    "stars": 2959,
+    "verified_date": "2027-01-01",
+    "category": "security",
+    "license": "NOASSERTION",
+    "license_note": "Check upstream LICENSE file before commercial redistribution.",
+    "commercial_safe": false,
+    "summary": "Cisco AI Defense static security scanner for Agent Skills."
+  }
+]

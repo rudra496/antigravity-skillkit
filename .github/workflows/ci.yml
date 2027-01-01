@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Rust unit tests
+        run: cargo test --locked --manifest-path rust-cli/Cargo.toml
+
+      - name: Build release binary
+        run: cargo build --release --locked --manifest-path rust-cli/Cargo.toml
+
+      - name: Dogfood validate, audit, budget, collide, and ML LOO-CV eval (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          BIN="./rust-cli/target/release/agyskill"
+          "$BIN" validate .
+          "$BIN" audit . --exclude tests --fail-on high
+          "$BIN" budget . --context-limit 128000
+          "$BIN" collide . --threshold 0.25
+          "$BIN" eval evals/triggers.json --path .
+          # Negative test: malicious fixture MUST fail with exit code 1
+          if "$BIN" audit tests/fixtures/malicious-skill --fail-on high; then
+            echo "ERROR: malicious fixture unexpectedly passed audit"
+            exit 1
+          fi
+          echo "Negative fixture test PASSED (exit 1 as expected)"
+          bash -n install.sh
+          TMP="$(mktemp -d)"
+          bash install.sh --profile core --target "$TMP/skills" --copy
+          test "$(find "$TMP/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 6
+
+      - name: Dogfood validate, audit, eval, and install.ps1 (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $bin = ".\rust-cli\target\release\agyskill.exe"
+          & $bin validate .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin audit . --exclude tests --fail-on high
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin eval evals/triggers.json --path .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin audit tests/fixtures/malicious-skill --fail-on high
+          if ($LASTEXITCODE -eq 0) { throw "malicious fixture unexpectedly passed" }
+          $tmp = Join-Path $env:RUNNER_TEMP "agy-install-test"
+          & .\install.ps1 -Profile core -Target $tmp
+          if ((Get-ChildItem -Directory $tmp).Count -ne 6) { throw "expected 6 core skills" }
+
+      - name: Python script unit tests
+        run: python -m unittest tests/test_scripts.py -v
+
+      - name: Node guard hook unit tests
+        run: node tests/test_guard_hook.js
+
+      - name: Verify README local links and images
+        run: python tests/check_readme_links.py

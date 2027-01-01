@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="antigravity-skillkit social preview">
+  <defs>
+    <linearGradient id="sbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090F1D"/>
+      <stop offset="100%" stop-color="#0D2538"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#sbg)"/>
+  <circle cx="1100" cy="140" r="260" fill="#38BDF8" opacity="0.10"/>
+  <circle cx="160" cy="540" r="240" fill="#34D399" opacity="0.08"/>
+  <text x="80" y="140" fill="#38BDF8" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700">ANTIGRAVITY IDE · CLAUDE CODE · CODEX · CURSOR</text>
+  <text x="80" y="260" fill="#F8FAFC" font-family="system-ui,Segoe UI,sans-serif" font-size="86" font-weight="800" letter-spacing="-2">antigravity-skillkit</text>
+  <text x="80" y="340" fill="#CBD5E1" font-family="system-ui,Segoe UI,sans-serif" font-size="34">Security scanner · SkillBloat auditor · ML trigger router</text>
+  <text x="80" y="395" fill="#94A3B8" font-family="system-ui,Segoe UI,sans-serif" font-size="26">12 universal 80/20 skills + offline Rust CLI (agyskill) + PreToolUse hook</text>
+  <g transform="translate(80,468)" font-family="ui-monospace,Consolas,monospace" font-size="22" font-weight="700">
+    <rect x="0" y="0" width="240" height="64" rx="12" fill="#0F172A" stroke="#38BDF8"/>
+    <text x="120" y="40" fill="#7DD3FC" text-anchor="middle">SARIF 2.1.0</text>
+    <rect x="268" y="0" width="280" height="64" rx="12" fill="#0F172A" stroke="#22D3EE"/>
+    <text x="408" y="40" fill="#67E8F9" text-anchor="middle">LOO-CV ML Eval</text>
+    <rect x="576" y="0" width="260" height="64" rx="12" fill="#0F172A" stroke="#34D399"/>
+    <text x="706" y="40" fill="#6EE7B7" text-anchor="middle">Win11 + Linux</text>
+    <rect x="864" y="0" width="230" height="64" rx="12" fill="#0F172A" stroke="#64748B"/>
+    <text x="979" y="40" fill="#E2E8F0" text-anchor="middle">MIT License</text>
+  </g>
+</svg>
