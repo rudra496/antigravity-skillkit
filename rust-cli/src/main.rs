@@ -4,6 +4,7 @@ mod common;
 mod export;
 mod lockfile;
 mod ml_router;
+mod ops;
 mod registry;
 mod sanitize;
 mod sha256;
@@ -18,7 +19,7 @@ use std::process;
 #[command(
     name = "agyskill",
     version,
-    about = "Security scanner, Unicode sanitizer, SHA-256 lockfile verifier, SkillBloat token auditor, ML trigger router, and multi-agent exporter for AI agent skills."
+    about = "Security scanner, Unicode sanitizer, SHA-256 lockfile verifier, upgrade diff gate, plugin bundler, SkillBloat auditor, ML router & multi-agent exporter."
 )]
 struct Cli {
     #[command(subcommand)]
@@ -67,6 +68,39 @@ enum Commands {
         #[arg(long, default_value = "text")]
         format: String,
     },
+    /// Diff two versions of a skill or pack for supply-chain & token regressions (exits 1 on regression).
+    Diff {
+        old_path: PathBuf,
+        new_path: PathBuf,
+        #[arg(long, default_value = "")]
+        exclude: String,
+        #[arg(long, default_value = "text")]
+        format: String,
+    },
+    /// Package a standalone, validated Antigravity plugin folder for any 80/20 profile.
+    Bundle {
+        #[arg(long, default_value = "core")]
+        profile: String,
+        #[arg(long, default_value = ".")]
+        path: PathBuf,
+        #[arg(short, long)]
+        out: PathBuf,
+        #[arg(long)]
+        name: Option<String>,
+        #[arg(long)]
+        with_hook: bool,
+    },
+    /// Generate a PR-ready Markdown security, token-budget & collision scorecard.
+    Report {
+        #[arg(default_value = ".")]
+        path: PathBuf,
+        #[arg(long, default_value = "")]
+        exclude: String,
+        #[arg(long, default_value_t = 0.25)]
+        threshold: f64,
+        #[arg(short, long)]
+        out: Option<PathBuf>,
+    },
     /// Audit SkillBloat token budgets (always-on frontmatter vs progressive-disclosure body).
     Budget {
         #[arg(default_value = ".")]
@@ -85,7 +119,7 @@ enum Commands {
         #[arg(long, default_value = "text")]
         format: String,
     },
-    /// Route a prompt to top-K skills with BM25 + TF-IDF + Naive Bayes & OOD abstention.
+    /// Route a prompt to top-K skills with calibrated BM25 + TF-IDF + NB & OOD abstention.
     Route {
         prompt: String,
         #[arg(long, default_value = ".")]
@@ -248,6 +282,60 @@ fn main() {
                 process::exit(2);
             }
         },
+        Commands::Diff {
+            old_path,
+            new_path,
+            exclude,
+            format,
+        } => {
+            let excludes = split_excludes(&exclude, None, &new_path);
+            let report = ops::diff_skills(&old_path, &new_path, &excludes);
+            if format.eq_ignore_ascii_case("json") {
+                println!("{}", serde_json::to_string_pretty(&report).unwrap());
+            } else {
+                ops::render_diff(&report);
+            }
+            if report.regressed {
+                process::exit(1);
+            }
+        }
+        Commands::Bundle {
+            profile,
+            path,
+            out,
+            name,
+            with_hook,
+        } => match ops::bundle_plugin(&path, &profile, &out, name.as_deref(), with_hook) {
+            Ok((dir, sk, files)) => {
+                println!(
+                    "agyskill bundle  profile={profile}  skills={sk}  files={files}  out={}",
+                    dir.display()
+                );
+            }
+            Err(e) => {
+                eprintln!("error: {e}");
+                process::exit(2);
+            }
+        },
+        Commands::Report {
+            path,
+            exclude,
+            threshold,
+            out,
+        } => {
+            let excludes = split_excludes(&exclude, None, &path);
+            let md = ops::markdown_report(&path, &excludes, threshold);
+            match out {
+                Some(o) => {
+                    if let Err(e) = fs::write(&o, md) {
+                        eprintln!("error: {e}");
+                        process::exit(2);
+                    }
+                    println!("agyskill report  wrote={}", o.display());
+                }
+                None => println!("{md}"),
+            }
+        }
         Commands::Budget {
             path,
             context_limit,

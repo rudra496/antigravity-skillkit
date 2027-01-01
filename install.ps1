@@ -1,14 +1,14 @@
 <#
 .SYNOPSIS
-  Windows-first installer for antigravity-skillkit (no Admin/Dev Mode symlink required).
+  Windows-first installer for antigravity-skillkit v0.3.0 (no Admin/Dev Mode symlink required).
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File .\install.ps1 -Profile core
-  powershell -ExecutionPolicy Bypass -File .\install.ps1 -Profile all -WithRust -WithHook
+  powershell -ExecutionPolicy Bypass -File .\install.ps1 -Profile security -WithRust -WithHook
   powershell -ExecutionPolicy Bypass -File .\install.ps1 -Skills skill-auditor,sast-audit,ml-eval-lab
-  powershell -ExecutionPolicy Bypass -File .\install.ps1 -Profile core -Target "$PWD\.agents\skills"
+  powershell -ExecutionPolicy Bypass -File .\install.ps1 -Profile ship -Target "$PWD\.agents\skills"
 #>
 param(
-  [ValidateSet('core', 'ml', 'security', 'all')]
+  [ValidateSet('core', 'ml', 'security', 'ship', 'writer', 'all')]
   [string]$Profile = 'core',
   [string[]]$Skills = @(),
   [string]$Target = "$env:USERPROFILE\.gemini\config\skills",
@@ -23,13 +23,17 @@ $ErrorActionPreference = 'Stop'
 $Root = $PSScriptRoot
 
 $Profiles = @{
-  core = @('skill-auditor', 'skill-router', 'systematic-debug', 'surgical-patch', 'tdd-ship', 'quality-gate')
-  ml   = @('ml-eval-lab', 'rag-llm-architect', 'spec-plan-build', 'perf-profiler', 'quality-gate', 'skill-router')
-  security = @('skill-auditor', 'sast-audit', 'artifact-safety-re', 'systematic-debug', 'surgical-patch', 'quality-gate')
-  all  = @(
+  core     = @('skill-auditor', 'skill-router', 'systematic-debug', 'surgical-patch', 'tdd-ship', 'quality-gate')
+  security = @('skill-auditor', 'sast-audit', 'artifact-safety-re', 'docker-ci-hardener', 'systematic-debug', 'quality-gate')
+  ml       = @('ml-eval-lab', 'rag-llm-architect', 'research-cite-guard', 'skill-router', 'perf-profiler', 'quality-gate')
+  ship     = @('spec-plan-build', 'tdd-ship', 'surgical-patch', 'pr-evidence-review', 'db-schema-guard', 'quality-gate')
+  writer   = @('prose-de-slop', 'research-cite-guard', 'frontend-polish', 'pr-evidence-review', 'quality-gate')
+  all      = @(
     'skill-auditor', 'skill-router', 'systematic-debug', 'surgical-patch',
     'tdd-ship', 'sast-audit', 'ml-eval-lab', 'rag-llm-architect',
-    'spec-plan-build', 'quality-gate', 'perf-profiler', 'artifact-safety-re'
+    'spec-plan-build', 'quality-gate', 'perf-profiler', 'artifact-safety-re',
+    'pr-evidence-review', 'frontend-polish', 'prose-de-slop',
+    'docker-ci-hardener', 'db-schema-guard', 'research-cite-guard'
   )
 }
 
@@ -54,7 +58,7 @@ if ($Uninstall) {
 }
 
 New-Item -ItemType Directory -Force -Path $Target | Out-Null
-Write-Host "==> Installing antigravity-skillkit ($($Selected.Count) skills) -> $Target" -ForegroundColor Cyan
+Write-Host "==> Installing antigravity-skillkit v0.3.0 ($($Selected.Count) skills) -> $Target" -ForegroundColor Cyan
 
 foreach ($name in $Selected) {
   $src = Join-Path $Root "skills\$name"
@@ -105,5 +109,5 @@ if ($WithRust) {
 Write-Host ""
 Write-Host "Done! Next steps:" -ForegroundColor Green
 Write-Host "  1. Keep active skills lean (recommended <= 15 per workspace)."
-Write-Host "  2. Audit any third-party skill before installing: agyskill audit <path>"
-Write-Host "  3. Check token budget & collisions: agyskill budget `"$Target`" ; agyskill collide `"$Target`""
+Write-Host "  2. Audit external skills: agyskill audit <path>  |  Diff upgrades: agyskill diff <v1> <v2>"
+Write-Host "  3. Package native plugin: agyskill bundle --profile $Profile --out dist\agy-$Profile-pack --with-hook"

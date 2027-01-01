@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for bundled Python scripts (sast_audit.py v0.2.0 and ml_metrics.py)."""
+"""Unit tests for all 4 bundled zero-dependency Python scripts (v0.3.0)."""
 from __future__ import annotations
 
 import importlib.util
@@ -23,6 +23,8 @@ def load_module(name: str, path: Path):
 
 sast = load_module("sast_audit", ROOT / "skills" / "sast-audit" / "scripts" / "sast_audit.py")
 ml = load_module("ml_metrics", ROOT / "skills" / "ml-eval-lab" / "scripts" / "ml_metrics.py")
+slop = load_module("slop_check", ROOT / "skills" / "prose-de-slop" / "scripts" / "slop_check.py")
+ci = load_module("ci_audit", ROOT / "skills" / "docker-ci-hardener" / "scripts" / "ci_audit.py")
 
 
 class TestSastAudit(unittest.TestCase):
@@ -70,8 +72,7 @@ class TestSastAudit(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "clean.py"
             p.write_text(sample, encoding="utf-8")
-            findings = sast.audit_file(p)
-        self.assertEqual(findings, [])
+            self.assertEqual(sast.audit_file(p), [])
 
 
 class TestMlMetrics(unittest.TestCase):
@@ -90,6 +91,39 @@ class TestMlMetrics(unittest.TestCase):
         r2 = ml.evaluate(yt, yp, n_boot=100, seed=7)
         self.assertEqual(r1["roc_auc"], 0.5)
         self.assertEqual(r1["roc_auc_ci95"], r2["roc_auc_ci95"])
+
+
+class TestSlopCheck(unittest.TestCase):
+    def test_flags_slop_and_passes_clean_prose(self) -> None:
+        bad = "In today's fast-paced world, let's delve into this game-changing paradigm shift! It's not just a tool, it's revolutionary. Moreover, seamlessly leverage it.\u200b"
+        good = "We measured latency across 96 prompts. Median query time stayed under 0.1 ms, and all 18 out-of-domain queries abstained cleanly."
+        rb = slop.analyze(bad)
+        rg = slop.analyze(good)
+        self.assertEqual(rb["verdict"], "SLOPPY")
+        self.assertGreaterEqual(rb["slop_terms"], 4)
+        self.assertEqual(rb["invisible_chars"], 1)
+        self.assertEqual(rg["verdict"], "CLEAN")
+        self.assertEqual(rg["score"], 100.0)
+
+
+class TestCiAudit(unittest.TestCase):
+    def test_detects_workflow_and_dockerfile_issues(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            wf = root / ".github" / "workflows"
+            wf.mkdir(parents=True)
+            (wf / "bad.yml").write_text(
+                "on: pull_request_target\npermissions: write-all\njobs:\n  b:\n    steps:\n      - uses: foo/bar@main\n      - run: echo ${{ github.event.pull_request.head.sha }}\n",
+                encoding="utf-8",
+            )
+            (root / "Dockerfile").write_text(
+                "FROM python:latest\nENV API_KEY=demo123\nRUN chmod 777 /app\n",
+                encoding="utf-8",
+            )
+            _, findings = ci.scan_root(root)
+            ids = {f.rule_id for f in findings}
+        for exp in ("GHA-002", "GHA-003", "GHA-005", "DKR-001", "DKR-002", "DKR-003", "DKR-004"):
+            self.assertIn(exp, ids)
 
 
 if __name__ == "__main__":

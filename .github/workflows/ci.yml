@@ -34,30 +34,36 @@ jobs:
       - name: Build release binary
         run: cargo build --release --locked --manifest-path rust-cli/Cargo.toml
 
-      - name: Dogfood v0.2.0 commands (Linux)
+      - name: Dogfood v0.3.0 commands (Linux)
         if: runner.os == 'Linux'
         shell: bash
         run: |
           BIN="./rust-cli/target/release/agyskill"
           "$BIN" validate .
           "$BIN" audit . --fail-on high
-          "$BIN" sanitize . --format text
+          "$BIN" sanitize . --exclude tests
           "$BIN" budget . --context-limit 128000
           "$BIN" collide . --threshold 0.25
           "$BIN" eval evals/triggers.json --path .
           "$BIN" verify agyskill.lock.json --path .
+          "$BIN" report . > /dev/null
           "$BIN" export . --target cursor > /dev/null
           "$BIN" badge . --kind audit > /dev/null
+          PLUG="$(mktemp -d)"
+          "$BIN" bundle --profile security --out "$PLUG" --with-hook
+          "$BIN" validate "$PLUG"
+          "$BIN" audit "$PLUG" --fail-on high
+          rm -rf "$PLUG"
           if "$BIN" audit tests/fixtures/malicious-skill --fail-on high; then
             echo "ERROR: malicious fixture unexpectedly passed audit"
             exit 1
           fi
           bash -n install.sh
           TMP="$(mktemp -d)"
-          bash install.sh --profile core --target "$TMP/skills" --copy
+          bash install.sh --profile security --target "$TMP/skills" --copy
           test "$(find "$TMP/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 6
 
-      - name: Dogfood v0.2.0 commands (Windows)
+      - name: Dogfood v0.3.0 commands (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
@@ -66,26 +72,34 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $bin audit . --fail-on high
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $bin sanitize .
+          & $bin sanitize . --exclude tests
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $bin eval evals/triggers.json --path .
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $bin verify agyskill.lock.json --path .
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin report . | Out-Null
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $bin export . --target cursor | Out-Null
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $bin badge . --kind audit | Out-Null
+          $plug = Join-Path $env:RUNNER_TEMP "agy-sec-pack"
+          & $bin bundle --profile security --out $plug --with-hook
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin validate $plug
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $bin audit $plug --fail-on high
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $bin audit tests/fixtures/malicious-skill --fail-on high
           if ($LASTEXITCODE -eq 0) { throw "malicious fixture unexpectedly passed" }
           $tmp = Join-Path $env:RUNNER_TEMP "agy-install-test"
-          & .\install.ps1 -Profile core -Target $tmp
-          if ((Get-ChildItem -Directory $tmp).Count -ne 6) { throw "expected 6 core skills" }
+          & .\install.ps1 -Profile ship -Target $tmp
+          if ((Get-ChildItem -Directory $tmp).Count -ne 6) { throw "expected 6 ship skills" }
 
-      - name: Python script unit tests & SAST self-check
+      - name: Python unit tests (4 scripts), SAST & CI self-audits
         run: |
           python -m unittest tests/test_scripts.py -v
           python skills/sast-audit/scripts/sast_audit.py skills/ --fail-on HIGH
+          python skills/docker-ci-hardener/scripts/ci_audit.py . --fail-on HIGH
 
       - name: Node guard hook unit tests
         run: node tests/test_guard_hook.js

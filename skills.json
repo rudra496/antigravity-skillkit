@@ -11,6 +11,12 @@
     "./skills/spec-plan-build",
     "./skills/quality-gate",
     "./skills/perf-profiler",
-    "./skills/artifact-safety-re"
+    "./skills/artifact-safety-re",
+    "./skills/pr-evidence-review",
+    "./skills/frontend-polish",
+    "./skills/prose-de-slop",
+    "./skills/docker-ci-hardener",
+    "./skills/db-schema-guard",
+    "./skills/research-cite-guard"
   ]
 }

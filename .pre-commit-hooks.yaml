@@ -1,0 +1,18 @@
+repos:
+  - repo: local
+    hooks:
+      - id: agyskill-audit
+        name: agyskill security audit
+        entry: agyskill audit . --fail-on high
+        language: system
+        pass_filenames: false
+      - id: agyskill-sanitize-check
+        name: agyskill hidden/bidi Unicode check
+        entry: agyskill sanitize .
+        language: system
+        pass_filenames: false
+      - id: agyskill-validate
+        name: agyskill manifest & link validation
+        entry: agyskill validate .
+        language: system
+        pass_filenames: false

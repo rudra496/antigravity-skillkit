@@ -1,16 +1,26 @@
 # Changelog
 
-## v0.2.0 — 2027-01-01
+## v0.3.0 — 2027-01-01
 ### Added
-- **Pure-Rust FIPS 180-4 SHA-256** (`sha256.rs`, verified against NIST test vectors, zero new crates).
-- **Supply-chain lockfile & tamper detection**: `agyskill lock` / `agyskill verify` (`agyskill.lock.json`).
-- **Hidden/Trojan-Source Unicode sanitizer**: `agyskill sanitize [--apply]` (dry-run by default; preserves leading UTF-8 BOM).
-- **Multi-agent exporter & scaffolding**: `agyskill export --target cursor|windsurf|codex|agents|claude|json`, `agyskill init`, and offline SVG `agyskill badge`.
-- **ML evaluation upgrade**: model ablation table (`BM25 only` vs `TF-IDF Cosine only` vs `Multinomial NB only` vs `Ensemble`), out-of-domain (`ABSTAIN`) rejection & latency reporting, and expanded **96-case hard benchmark** (`84` in-domain + `12` OOD).
-- **Expanded security engine (`audit.rs`)**: `.agyskillignore` auto-loading, Trojan Source (`CVE-2021-42574`) bidi severity escalation, JS/TS sinks (`child_process.exec`, `new Function`, `rejectUnauthorized: false`, `innerHTML`), `package.json` install-hook check (`SC-001`), and MCP config risks (`MC-001/002`).
-- **`sast_audit.py` v0.2.0**: 2-hop SQL taint tracking + `%` formatting, `TLS-001` (`verify=False`), `JWT-001/002`, `PATH-001`, and **SARIF 2.1.0** export.
-- **`guard_hook.js` v0.2.0**: Windows LOLBin rules (`certutil -urlcache`, `bitsadmin`, `mshta`), `cmd` drive wipe, `scp`/`nc` exfil, whitespace normalization, and `--explain` interactive mode.
-- **Release workflow**: `.github/workflows/release.yml` for Linux/macOS/Windows binaries + `SHA256SUMS.txt`.
+- **6 new universal 80/20 skills (18 total, 6 focused profiles ≤ 6 skills each):**
+  - `pr-evidence-review` — adversarial PR diff review with caller blast-radius & merge evidence.
+  - `frontend-polish` — UI/UX hierarchy, typography, WCAG 2.2 AA contrast, responsive states & motion hygiene.
+  - `prose-de-slop` + stdlib [`slop_check.py`](skills/prose-de-slop/scripts/slop_check.py) — offline AI-cliché, burstiness & hidden-char linter.
+  - `docker-ci-hardener` + stdlib [`ci_audit.py`](skills/docker-ci-hardener/scripts/ci_audit.py) — Dockerfile & GitHub Actions least-privilege/supply-chain auditor.
+  - `db-schema-guard` — zero-downtime expand-and-contract SQL migrations & lock-timeout safety.
+  - `research-cite-guard` — primary-source DOI/URL verification & claim-to-source ledger workflow.
+- **3 new `agyskill` subcommands (16 total, still 0 extra crates):**
+  - `agyskill bundle --profile <p> --out <dir> [--with-hook]` — builds standalone validated Antigravity plugin folders from canonical `skills/` (zero duplicate files in git).
+  - `agyskill diff <old> <new>` — supply-chain upgrade diff gate tracking trust-score delta, new findings, SHA-256 modified files, and frontmatter token delta (exits `1` on regression).
+  - `agyskill report [path] [-o scorecard.md]` — PR-ready Markdown security, token-budget & collision scorecard.
+- **Ecosystem integrations for adoption & CI:**
+  - Composite **GitHub Action** ([`action.yml`](action.yml)) with SARIF output, optional `validate` & `lockfile` verification, and `$GITHUB_STEP_SUMMARY`.
+  - [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) template (`audit`, `sanitize`, `validate`).
+  - [`plugins/README.md`](plugins/README.md) modular plugin packaging guide.
+- **Expanded 144-case hard ML benchmark** (`126` in-domain across 18 skills + `18` OOD `ABSTAIN`), `docs/images/benchmark-chart.svg`, and interactive **Custom Profile / Plugin / Action Builder** in `docs/index.html`.
+
+## v0.2.0 — 2027-01-01
+- Pure-Rust FIPS 180-4 SHA-256 (`sha256.rs`), `lock`/`verify` lockfile, `sanitize`, `init`, `badge`, `export`, `.agyskillignore`, `release.yml`, `audit.rs` JS/MCP/postinstall rules, `sast_audit.py` v0.2.0 (2-hop SQLi, TLS, JWT, path traversal, SARIF 2.1.0), `guard_hook.js` v0.2.0 (LOLBins, exfil, `--explain`), calibrated ensemble + OOD abstention (`96`-case benchmark).
 
 ## v0.1.0 — 2027-01-01
-- Initial release: `agyskill` Rust CLI, 12 universal 80/20 skills, `sast_audit.py`, `ml_metrics.py`, `guard_hook.js`, `install.ps1`/`install.sh`, `COMPLIANCE.md`, `CREDITS.md`, interactive GitHub Pages sandbox, and Ubuntu/Windows CI.
+- Initial release: `agyskill` Rust CLI, 12 universal 80/20 skills, `sast_audit.py`, `ml_metrics.py`, `guard_hook.js`, `install.ps1`/`install.sh`, `COMPLIANCE.md`, `CREDITS.md`, interactive GitHub Pages site, and Ubuntu/Windows CI.

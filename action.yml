@@ -1,0 +1,97 @@
+name: 'antigravity-skillkit (agyskill)'
+description: 'Offline Rust security scanner, Unicode sanitizer, SHA-256 lockfile verifier & SkillBloat auditor for AI agent skills (SKILL.md).'
+author: 'Rudra Sarker'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'Target directory or file to audit.'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Minimum severity that fails the job (critical, high, medium, low, none).'
+    required: false
+    default: 'high'
+  exclude:
+    description: 'Comma-separated relative paths to exclude.'
+    required: false
+    default: ''
+  sarif-file:
+    description: 'Optional output path for SARIF 2.1.0 report.'
+    required: false
+    default: ''
+  validate:
+    description: 'Also run agyskill validate on path (true/false).'
+    required: false
+    default: 'false'
+  lockfile:
+    description: 'Optional SHA-256 lockfile path to verify via agyskill verify.'
+    required: false
+    default: ''
+
+outputs:
+  trust-score:
+    description: 'Computed trust score (0-100).'
+    value: ${{ steps.run-audit.outputs.trust_score }}
+  grade:
+    description: 'Trust grade (A/B/C/F).'
+    value: ${{ steps.run-audit.outputs.grade }}
+  findings:
+    description: 'Total findings count.'
+    value: ${{ steps.run-audit.outputs.findings }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Rust toolchain
+      uses: dtolnay/rust-toolchain@stable
+
+    - name: Build agyskill CLI
+      shell: bash
+      run: |
+        cargo build --release --locked --manifest-path "${{ github.action_path }}/rust-cli/Cargo.toml"
+
+    - name: Run agyskill audit
+      id: run-audit
+      shell: bash
+      env:
+        TARGET_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        EXCLUDE: ${{ inputs.exclude }}
+        SARIF_FILE: ${{ inputs.sarif-file }}
+        RUN_VALIDATE: ${{ inputs.validate }}
+        LOCKFILE: ${{ inputs.lockfile }}
+      run: |
+        BIN="${{ github.action_path }}/rust-cli/target/release/agyskill"
+        ARGS=("$TARGET_PATH" "--format" "json" "--fail-on" "none")
+        if [ -n "$EXCLUDE" ]; then ARGS+=("--exclude" "$EXCLUDE"); fi
+        JSON_OUT="$("$BIN" audit "${ARGS[@]}")"
+        python3 - <<'PY' "$JSON_OUT" >> "$GITHUB_OUTPUT"
+        import json, os, sys
+        d = json.loads(sys.argv[1])
+        print(f"trust_score={d['trust_score']}")
+        print(f"grade={d['grade']}")
+        print(f"findings={len(d['findings'])}")
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write(f"### agyskill audit — **{d['trust_score']}/100 ({d['grade']})**\n")
+                fh.write(f"- Files scanned: `{d['files_scanned']}`\n")
+                fh.write(f"- Findings: `{len(d['findings'])}` (C={d['counts']['critical']}, H={d['counts']['high']}, M={d['counts']['medium']}, L={d['counts']['low']})\n")
+        PY
+        if [ -n "$SARIF_FILE" ]; then
+          SARIF_ARGS=("$TARGET_PATH" "--format" "sarif" "--fail-on" "none")
+          if [ -n "$EXCLUDE" ]; then SARIF_ARGS+=("--exclude" "$EXCLUDE"); fi
+          "$BIN" audit "${SARIF_ARGS[@]}" > "$SARIF_FILE"
+        fi
+        if [ "$RUN_VALIDATE" = "true" ]; then
+          "$BIN" validate "$TARGET_PATH"
+        fi
+        if [ -n "$LOCKFILE" ]; then
+          "$BIN" verify "$LOCKFILE" --path "$TARGET_PATH"
+        fi
+        CHECK_ARGS=("$TARGET_PATH" "--format" "text" "--fail-on" "$FAIL_ON")
+        if [ -n "$EXCLUDE" ]; then CHECK_ARGS+=("--exclude" "$EXCLUDE"); fi
+        "$BIN" audit "${CHECK_ARGS[@]}"

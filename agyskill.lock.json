@@ -1,10 +1,10 @@
 {
   "lockfile_version": 1,
-  "generator": "agyskill 0.2.0",
+  "generator": "agyskill 0.3.0",
   "root": ".",
-  "skill_count": 12,
-  "total_files": 14,
-  "root_digest": "8b9c7955623abdd4b4de55af32e483c78cb497a99fb8f55d256fb96a3270936d",
+  "skill_count": 18,
+  "total_files": 22,
+  "root_digest": "0a4aef69ef7f43ef5058a0835c471a95a563285122ef6699955ddfdc26d05624",
   "skills": {
     "artifact-safety-re": {
       "name": "artifact-safety-re",
@@ -18,6 +18,56 @@
           "path": "SKILL.md",
           "bytes": 2050,
           "sha256": "e5636a99d0641218253a3396ff661401fa87b107fe3da222bddf7fff42af06c2"
+        }
+      ]
+    },
+    "db-schema-guard": {
+      "name": "db-schema-guard",
+      "digest": "408a49214eb1e29b8b5e837eadaa7aa2b36efe2c01839bcc01772043ece81e6b",
+      "frontmatter_tokens": 62,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1525,
+          "sha256": "13c7ab06078135a946399b950aebb957c241164c57fb05843a6cb61c2638d7a2"
+        }
+      ]
+    },
+    "docker-ci-hardener": {
+      "name": "docker-ci-hardener",
+      "digest": "a074edec6baaeba6636b3ddd58f1d9085962cbe8ee6afa0f1e858d780307a726",
+      "frontmatter_tokens": 70,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1761,
+          "sha256": "519133ed1c961826df5ccb97d7d9dc0e248c949a35fc67dd2925a393ccdec303"
+        },
+        {
+          "path": "scripts/ci_audit.py",
+          "bytes": 5653,
+          "sha256": "0e5acbd619ec4d05223dd696a7a49b4125f3101e70307c2fee7f931dd8077339"
+        }
+      ]
+    },
+    "frontend-polish": {
+      "name": "frontend-polish",
+      "digest": "3d0dc570814b9b6730c1f58974247edc47d5bccc2e3813f8af84782ec5c3ecc3",
+      "frontmatter_tokens": 62,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1735,
+          "sha256": "f33a37bbb41882c12f41cab89e4d25584b7e00e8a4d8b03d6022fb3f3c9c0b9c"
         }
       ]
     },
@@ -56,6 +106,41 @@
         }
       ]
     },
+    "pr-evidence-review": {
+      "name": "pr-evidence-review",
+      "digest": "c82cf1bda3b14baf6b1645527a067aa88b40083fcc4bbb4318b53ed0fd3f176e",
+      "frontmatter_tokens": 64,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1586,
+          "sha256": "e4976f3e8b7c62865607badb7706a3a55561b6ed920fd01789092d19c869bc4a"
+        }
+      ]
+    },
+    "prose-de-slop": {
+      "name": "prose-de-slop",
+      "digest": "feb20b841e30b2213fcfe885c474f69b9b9b0b20669e74ed49f0fb4d398a1439",
+      "frontmatter_tokens": 60,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1642,
+          "sha256": "9d9ba5300443699b12fac6417cce43b1867f46f17aef6371807e0c4f07344898"
+        },
+        {
+          "path": "scripts/slop_check.py",
+          "bytes": 4243,
+          "sha256": "758158edc2b668222a201a862c21651bb490025b8583a69cb381b21372694e28"
+        }
+      ]
+    },
     "quality-gate": {
       "name": "quality-gate",
       "digest": "e96f3b77fbc8a4fd6724533d6f3d775da6c6a44755b6e56322345f980dd100d2",
@@ -83,6 +168,21 @@
           "path": "SKILL.md",
           "bytes": 1839,
           "sha256": "b1ff9606c378cc6cbd6f23e9a5cb46b5d284015ea9762b7ceab9d2ef3f36a536"
+        }
+      ]
+    },
+    "research-cite-guard": {
+      "name": "research-cite-guard",
+      "digest": "9dc275caeba8bd2d4c98089588d2a9a8a1d19b2afca5fee0c9f03661fa1307e1",
+      "frontmatter_tokens": 69,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1636,
+          "sha256": "e426d3389d184b530955f1c6171d8b4f1dfdc155cd173444892da19ffc1626f2"
         }
       ]
     },

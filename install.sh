@@ -10,7 +10,7 @@ WITH_HOOK=0
 USE_COPY=0
 DO_UNINSTALL=0
 
-ALL_SKILLS="skill-auditor skill-router systematic-debug surgical-patch tdd-ship sast-audit ml-eval-lab rag-llm-architect spec-plan-build quality-gate perf-profiler artifact-safety-re"
+ALL_SKILLS="skill-auditor skill-router systematic-debug surgical-patch tdd-ship sast-audit ml-eval-lab rag-llm-architect spec-plan-build quality-gate perf-profiler artifact-safety-re pr-evidence-review frontend-polish prose-de-slop docker-ci-hardener db-schema-guard research-cite-guard"
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
@@ -26,14 +26,14 @@ while [ "$#" -gt 0 ]; do
 Usage: bash install.sh [options]
 
 Options:
-  --profile <core|ml|security|all>  Select an 80/20 skill profile (default: core)
-  --skills <a,b,c>                  Install explicit comma-separated skills
-  --target <dir>                    Destination skills dir (default: ~/.gemini/config/skills)
-  --copy                            Copy directories instead of symlinking
-  --with-rust                       Build agyskill release binary into ~/.local/bin/
-  --with-hook                       Install cross-platform PreToolUse command guard hook
-  --uninstall                       Remove antigravity-skillkit skills from target dir
-  -h, --help                        Show help
+  --profile <core|security|ml|ship|writer|all>  Select an 80/20 skill profile (default: core)
+  --skills <a,b,c>                              Install explicit comma-separated skills
+  --target <dir>                                Destination skills dir (default: ~/.gemini/config/skills)
+  --copy                                        Copy directories instead of symlinking
+  --with-rust                                   Build agyskill release binary into ~/.local/bin/
+  --with-hook                                   Install cross-platform PreToolUse command guard hook
+  --uninstall                                   Remove antigravity-skillkit skills from target dir
+  -h, --help                                    Show help
 EOF
       exit 0
       ;;
@@ -59,15 +59,17 @@ if [ -n "$CUSTOM_SKILLS" ]; then
 else
   case "$PROFILE" in
     core) SELECTED="skill-auditor skill-router systematic-debug surgical-patch tdd-ship quality-gate" ;;
-    ml) SELECTED="ml-eval-lab rag-llm-architect spec-plan-build perf-profiler quality-gate skill-router" ;;
-    security) SELECTED="skill-auditor sast-audit artifact-safety-re systematic-debug surgical-patch quality-gate" ;;
+    security) SELECTED="skill-auditor sast-audit artifact-safety-re docker-ci-hardener systematic-debug quality-gate" ;;
+    ml) SELECTED="ml-eval-lab rag-llm-architect research-cite-guard skill-router perf-profiler quality-gate" ;;
+    ship) SELECTED="spec-plan-build tdd-ship surgical-patch pr-evidence-review db-schema-guard quality-gate" ;;
+    writer) SELECTED="prose-de-slop research-cite-guard frontend-polish pr-evidence-review quality-gate" ;;
     all) SELECTED="$ALL_SKILLS" ;;
-    *) echo "Unknown profile: $PROFILE (use core|ml|security|all)" >&2; exit 1 ;;
+    *) echo "Unknown profile: $PROFILE (use core|security|ml|ship|writer|all)" >&2; exit 1 ;;
   esac
 fi
 
 mkdir -p "$TARGET"
-echo "==> Installing antigravity-skillkit -> $TARGET"
+echo "==> Installing antigravity-skillkit v0.3.0 -> $TARGET"
 count=0
 for name in $SELECTED; do
   src="$ROOT/skills/$name"
@@ -107,4 +109,4 @@ fi
 
 echo ""
 echo "Done ($count skills installed)."
-echo "Tip: audit third-party skills with 'agyskill audit <path>' before mounting globally."
+echo "Tip: audit third-party skills with 'agyskill audit <path>' or bundle a plugin with 'agyskill bundle --profile $PROFILE --out dist/agy-$PROFILE-pack'."

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-label="antigravity-skillkit v0.3.0 verified 144-case LOO-CV ablation and efficiency metrics">
+  <rect width="960" height="320" rx="14" fill="#0B1120"/>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+    <text x="36" y="42" fill="#F8FAFC" font-size="18" font-weight="700">Verified v0.3.0 Benchmarks — 18 Skills · 144-Case Strict LOO-CV</text>
+    <text x="36" y="64" fill="#94A3B8" font-size="12">126 hard in-domain prompts + 18 out-of-domain ABSTAIN prompts · zero train/test leakage · measured 2027-01-01</text>
+
+    <g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12.5">
+      <text x="36" y="108" fill="#CBD5E1">Top-3 Recall (all 4 models)</text>
+      <rect x="280" y="94" width="560" height="20" rx="4" fill="#1E293B"/>
+      <rect x="280" y="94" width="547" height="20" rx="4" fill="#34D399"/>
+      <text x="854" y="108" fill="#6EE7B7" font-weight="700">97.6%</text>
+
+      <text x="36" y="142" fill="#CBD5E1">OOD Rejection (thr=0.28)</text>
+      <rect x="280" y="128" width="560" height="20" rx="4" fill="#1E293B"/>
+      <rect x="280" y="128" width="529" height="20" rx="4" fill="#22D3EE"/>
+      <text x="854" y="142" fill="#67E8F9" font-weight="700">94.4%</text>
+
+      <text x="36" y="176" fill="#CBD5E1">BM25 only (Top-1)</text>
+      <rect x="280" y="162" width="560" height="20" rx="4" fill="#1E293B"/>
+      <rect x="280" y="162" width="516" height="20" rx="4" fill="#38BDF8"/>
+      <text x="854" y="176" fill="#7DD3FC" font-weight="700">92.1%</text>
+
+      <text x="36" y="210" fill="#CBD5E1">Ensemble 0.60/0.30/0.10 (Top-1)</text>
+      <rect x="280" y="196" width="560" height="20" rx="4" fill="#1E293B"/>
+      <rect x="280" y="196" width="511" height="20" rx="4" fill="#0EA5E9"/>
+      <text x="854" y="210" fill="#7DD3FC" font-weight="700">91.3%</text>
+
+      <text x="36" y="244" fill="#CBD5E1">Multinomial NB only (Top-1)</text>
+      <rect x="280" y="230" width="560" height="20" rx="4" fill="#1E293B"/>
+      <rect x="280" y="230" width="502" height="20" rx="4" fill="#64748B"/>
+      <text x="854" y="244" fill="#CBD5E1" font-weight="700">89.7%</text>
+
+      <text x="36" y="278" fill="#CBD5E1">Baseline Context Saved</text>
+      <rect x="280" y="264" width="560" height="20" rx="4" fill="#1E293B"/>
+      <rect x="280" y="264" width="508" height="20" rx="4" fill="#10B981"/>
+      <text x="854" y="278" fill="#6EE7B7" font-weight="700">90.7%</text>
+    </g>
+    <text x="36" y="306" fill="#64748B" font-size="11">Self-audit: 100/100 (A) · In-Domain False-Abstain: 0.0% (0/126) · Always-On: 1,205 vs 13,007 eager tokens · Binary: 3.08 MB</text>
+  </g>
+</svg>
