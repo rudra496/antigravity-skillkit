@@ -1,5 +1,15 @@
 {
-  "name": "antigravity-skillkit",
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "skillkit",
+  "displayName": "SkillKit",
+  "version": "0.4.0",
+  "description": "Zero-trust skill security auditor, Trojan-Source Unicode sanitizer, SHA-256 lockfile verifier, SkillBloat token auditor, ML trigger router, and 18 universal 80/20 engineering, security, ML, DevOps, DB, UI, and research skills with a fail-safe PreToolUse command guard.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit a third-party SKILL.md folder before installing it",
+    "Measure SkillBloat token overhead and detect colliding skill triggers",
+    "Review this git diff for blockers, edge cases, and contract regressions"
+  ],
   "author": {
     "name": "Rudra Sarker",
     "url": "https://github.com/rudra496"

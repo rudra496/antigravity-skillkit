@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions & Show-and-Tell (Discussions)
+    url: https://github.com/rudra496/antigravity-skillkit/discussions
+    about: Ask usage questions, share skill packs, or propose ideas.
+  - name: Interactive 3D Docs & Sandbox
+    url: https://rudrasarker.is-a.dev/antigravity-skillkit/
+    about: Explore the 3D skill constellation, profile builder, and offline security checker.
+  - name: Report a Security Vulnerability
+    url: https://github.com/rudra496/antigravity-skillkit/security/advisories/new
+    about: Privately disclose scanner bypasses or guard hook issues.

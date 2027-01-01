@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>antigravity-skillkit v0.3.0 — Security Scanner, Plugin Bundler, GitHub Action &amp; ML Router</title>
-  <meta name="description" content="Offline 3.08 MB Rust CLI (agyskill v0.3.0, 16 commands), GitHub Action, native Antigravity plugin bundler, SHA-256 lockfile, upgrade diff gate, Unicode sanitizer, and 18 universal 80/20 SKILL.md skills." />
+  <title>antigravity-skillkit v0.4.0 — 3D Skill Constellation, Security Scanner &amp; Plugin Builder</title>
+  <meta name="description" content="Interactive 3D skill constellation, offline Rust CLI (agyskill v0.4.0, 18 commands), SHA-256 lockfile, upgrade diff gate, plugin bundler, GitHub Action, and 18 universal 80/20 SKILL.md skills." />
   <link rel="canonical" href="https://rudrasarker.is-a.dev/antigravity-skillkit/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="antigravity-skillkit v0.3.0 — 18 Skills, 16 Rust Commands &amp; GitHub Action" />
-  <meta property="og:description" content="Audit, sanitize, lock, diff, bundle, and route AI agent skills offline. 100/100 (A) self-audit, 90.7% context saved, 97.6% Top-3 on 144-case LOO-CV." />
+  <meta property="og:title" content="antigravity-skillkit v0.4.0 — Interactive 3D Skill Constellation &amp; Security Kit" />
+  <meta property="og:description" content="Audit, sanitize, lock, diff, graph, bundle & route AI agent skills offline. 100/100 (A) self-audit, 90.7% tokens saved, 97.6% Top-3 LOO-CV." />
   <meta property="og:url" content="https://rudrasarker.is-a.dev/antigravity-skillkit/" />
-  <meta property="og:image" content="https://rudrasarker.is-a.dev/antigravity-skillkit/images/social-card.svg" />
+  <meta property="og:image" content="https://rudrasarker.is-a.dev/antigravity-skillkit/images/social-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "antigravity-skillkit",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "codeRepository": "https://github.com/rudra496/antigravity-skillkit",
     "license": "https://opensource.org/licenses/MIT",
     "programmingLanguage": ["Rust", "Python", "JavaScript", "PowerShell"],
@@ -25,34 +25,40 @@
   }
   </script>
   <style>
-    :root { --bg:#08101E; --card:#0F1A2E; --line:#1E293B; --txt:#F1F5F9; --muted:#94A3B8; --sky:#38BDF8; --teal:#22D3EE; --green:#34D399; --red:#F87171; --amber:#FBBF24; }
+    :root { --bg:#050B16; --card:#0C1628; --line:#1E293B; --txt:#F1F5F9; --muted:#94A3B8; --sky:#38BDF8; --teal:#22D3EE; --green:#34D399; --red:#F87171; --amber:#FBBF24; --violet:#A78BFA; }
     * { box-sizing: border-box; }
     body { margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); line-height:1.6; }
     a { color:var(--sky); text-decoration:none; }
     a:hover { text-decoration:underline; }
-    .wrap { max-width:1120px; margin:0 auto; padding:24px 20px 64px; }
-    nav { display:flex; justify-content:space-between; align-items:center; padding:10px 0 24px; border-bottom:1px solid var(--line); flex-wrap:wrap; gap:12px; }
+    .wrap { max-width:1160px; margin:0 auto; padding:22px 20px 64px; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:10px 0 22px; border-bottom:1px solid var(--line); flex-wrap:wrap; gap:12px; }
     .brand { font-family:ui-monospace,Consolas,monospace; font-weight:700; color:var(--txt); font-size:1.05rem; }
-    .nav-links { display:flex; gap:18px; font-size:0.92rem; flex-wrap:wrap; }
-    header { padding:34px 0 22px; }
+    .nav-links { display:flex; gap:16px; font-size:0.9rem; flex-wrap:wrap; }
+    .hero { display:grid; grid-template-columns:1.05fr 0.95fr; gap:24px; align-items:center; padding:28px 0 22px; }
+    @media(max-width:900px){ .hero { grid-template-columns:1fr; } }
     .badge { display:inline-block; padding:4px 12px; border-radius:999px; border:1px solid rgba(56,189,248,.4); background:#0D243C; color:#7DD3FC; font-family:ui-monospace,Consolas,monospace; font-size:0.78rem; }
-    h1 { font-size:clamp(2.1rem,5vw,3.2rem); margin:14px 0 10px; line-height:1.12; letter-spacing:-.02em; }
-    .lead { font-size:1.08rem; color:var(--muted); max-width:780px; margin:0 0 20px; }
-    .cta-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-    .btn { padding:9px 16px; border-radius:8px; font-weight:600; font-size:0.9rem; border:1px solid var(--line); color:var(--txt); background:var(--card); cursor:pointer; }
+    h1 { font-size:clamp(2.1rem,4.6vw,3.1rem); margin:14px 0 10px; line-height:1.1; letter-spacing:-.025em; }
+    .lead { font-size:1.05rem; color:var(--muted); margin:0 0 18px; }
+    .cta-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .btn { padding:9px 15px; border-radius:8px; font-weight:600; font-size:0.88rem; border:1px solid var(--line); color:var(--txt); background:var(--card); cursor:pointer; }
     .btn:hover { border-color:var(--sky); }
     .btn-primary { background:linear-gradient(90deg,#0284C7,#0D9488); border:none; color:#fff; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:24px 0 34px; }
-    .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+    .canvas-box { position:relative; background:radial-gradient(circle at 50% 50%, #0E233F 0%, #060C19 72%); border:1px solid #1E3A5F; border-radius:16px; overflow:hidden; }
+    #scene3d { display:block; width:100%; height:360px; cursor:grab; }
+    #scene3d:active { cursor:grabbing; }
+    .canvas-hud { position:absolute; left:14px; right:14px; bottom:10px; display:flex; justify-content:space-between; align-items:center; font-family:ui-monospace,Consolas,monospace; font-size:0.76rem; color:#94A3B8; pointer-events:none; gap:8px; }
+    .canvas-hud span strong { color:#7DD3FC; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:20px 0 32px; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
     .stat .val { font-size:1.75rem; font-weight:800; font-family:ui-monospace,Consolas,monospace; color:var(--sky); }
-    .stat .lbl { font-size:0.84rem; color:var(--muted); margin-top:4px; }
-    section { margin-top:40px; }
-    h2 { font-size:1.38rem; margin:0 0 12px; border-left:3px solid var(--sky); padding-left:12px; }
+    .stat .lbl { font-size:0.83rem; color:var(--muted); margin-top:4px; }
+    section { margin-top:38px; }
+    h2 { font-size:1.36rem; margin:0 0 12px; border-left:3px solid var(--sky); padding-left:12px; }
     .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
     textarea, input[type=text], input[type=search], select { width:100%; background:#060B15; color:var(--txt); border:1px solid #334155; border-radius:8px; padding:10px 12px; font-family:ui-monospace,Consolas,monospace; font-size:0.88rem; }
-    textarea { min-height:122px; resize:vertical; }
+    textarea { min-height:118px; resize:vertical; }
     .chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
-    .chip { display:flex; align-items:center; gap:6px; padding:6px 10px; background:#060B15; border:1px solid #334155; border-radius:8px; font-family:ui-monospace,Consolas,monospace; font-size:0.78rem; cursor:pointer; }
+    .chip { display:flex; align-items:center; gap:6px; padding:6px 10px; background:#060B15; border:1px solid #334155; border-radius:8px; font-family:ui-monospace,Consolas,monospace; font-size:0.77rem; cursor:pointer; }
     .chip input { margin:0; accent-color:var(--sky); }
     .controls { display:grid; grid-template-columns:2fr 1fr 1fr; gap:10px; margin-bottom:14px; }
     @media(max-width:700px){ .controls { grid-template-columns:1fr; } }
@@ -72,33 +78,47 @@
 <body>
   <div class="wrap">
     <nav>
-      <a class="brand" href="#">antigravity-skillkit <span style="color:var(--sky);font-size:.82rem;">v0.3.0</span></a>
+      <a class="brand" href="#">antigravity-skillkit <span style="color:var(--sky);font-size:.82rem;">v0.4.0</span></a>
       <div class="nav-links">
-        <a href="#builder">Plugin Builder</a>
+        <a href="#builder">Builder</a>
         <a href="#router">ML Router</a>
-        <a href="#sandbox">Security Checker</a>
-        <a href="#benchmarks">Benchmarks</a>
+        <a href="#sandbox">Scanner</a>
+        <a href="#benchmarks">3D Charts</a>
         <a href="#registry">Ecosystem</a>
+        <a href="https://github.com/rudra496/antigravity-skillkit/releases/latest">Releases</a>
         <a href="https://github.com/rudra496/antigravity-skillkit">GitHub</a>
       </div>
     </nav>
 
-    <header>
-      <span class="badge">MIT &middot; 18 Skills &middot; 16 Rust Subcommands &middot; GitHub Action &middot; ToS-Safe</span>
-      <h1>Audit. Sanitize. Lock.<br />Diff. Bundle. Route.</h1>
-      <p class="lead">One offline <strong>3.08 MB</strong> Rust CLI (<code>agyskill</code> v0.3.0), native Antigravity plugin bundler, composite GitHub Action, fail-safe <code>PreToolUse</code> hook, and 18 universal 80/20 skills with 4 zero-dependency Python helpers.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/rudra496/antigravity-skillkit">Star on GitHub</a>
-        <img src="images/badge-audit.svg" alt="Audit 100/100 (A)" />
-        <img src="images/badge-budget.svg" alt="SkillBloat saved 90.7%" />
+    <div class="hero">
+      <div>
+        <span class="badge">MIT &middot; 18 Skills &middot; 18 Rust Commands &middot; Plugin: SkillKit</span>
+        <h1>3D Skill Constellation.<br />Zero-Trust Agent Kit.</h1>
+        <p class="lead">Drag the live 3D orbital constellation to inspect all 18 universal skills, their token weights, and semantic links — zero external CDNs, pure client-side 3D projection. Backed by an offline Rust CLI (<code>agyskill</code>), SHA-256 lockfile, GitHub Action, and 3-OS release binaries.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/rudra496/antigravity-skillkit">Star on GitHub</a>
+          <a class="btn" href="https://github.com/rudra496/antigravity-skillkit/releases/latest">Download Binaries</a>
+          <button class="btn" type="button" onclick="toggleSpin(this)">Pause 3D Orbit</button>
+        </div>
+        <div class="cta-row" style="margin-top:12px;">
+          <img src="images/badge-audit.svg" alt="Audit 100/100 (A)" />
+          <img src="images/badge-budget.svg" alt="SkillBloat saved 90.7%" />
+        </div>
       </div>
-    </header>
+      <div class="canvas-box">
+        <canvas id="scene3d" width="540" height="360" aria-label="Interactive 3D skill constellation"></canvas>
+        <div class="canvas-hud">
+          <span id="hudInfo">Drag to rotate &middot; hover a <strong>3D node</strong></span>
+          <span>18 skills &middot; 0 CDNs</span>
+        </div>
+      </div>
+    </div>
 
     <div class="grid">
-      <div class="stat"><div class="val">18 / 16</div><div class="lbl">80/20 Skills / Offline Rust Subcommands</div></div>
-      <div class="stat"><div class="val">97.6%</div><div class="lbl">Top-3 Recall across 144-case Hard LOO-CV</div></div>
-      <div class="stat"><div class="val">90.7%</div><div class="lbl">Context Saved (1,205 vs 13,007 tokens)</div></div>
-      <div class="stat"><div class="val">94.4%</div><div class="lbl">OOD Rejection (17/18) &middot; 0% False-Abstain</div></div>
+      <div class="stat"><div class="val">18 / 18</div><div class="lbl">Skills / Offline Rust Subcommands</div></div>
+      <div class="stat"><div class="val">97.6%</div><div class="lbl">Top-3 Recall (144-Case LOO-CV)</div></div>
+      <div class="stat"><div class="val">90.7%</div><div class="lbl">Context Saved (1,205 vs 13,007 tok)</div></div>
+      <div class="stat"><div class="val">100/100</div><div class="lbl">Self-Audit (A) &middot; 0 CI Audit Findings</div></div>
     </div>
 
     <section id="builder">
@@ -127,7 +147,7 @@
       <h2>Interactive Offline ML Prompt Router (All 18 Skills)</h2>
       <div class="panel">
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <input id="routeInput" type="text" style="flex:1;min-width:240px;" value="harden Dockerfile non-root user and fix GitHub Actions write-all" oninput="runRoute()" />
+          <input id="routeInput" type="text" style="flex:1;min-width:240px;" value="harden Dockerfile non-root user and pin GitHub Actions SHA" oninput="runRoute()" />
           <button class="btn" type="button" onclick="document.getElementById('routeInput').value='what is the weather forecast in Tokyo tomorrow';runRoute();">Test OOD</button>
         </div>
         <div id="routeOut" style="margin-top:14px;"></div>
@@ -153,10 +173,10 @@ Run tests and report exact exit codes.</textarea>
     </section>
 
     <section id="benchmarks">
-      <h2>Verified v0.3.0 Benchmarks (144-Case LOO-CV Ablation)</h2>
+      <h2>3D Verified Benchmark Deck &amp; Animated Pipeline</h2>
       <div class="panel">
-        <img src="images/benchmark-chart.svg" width="100%" alt="Verified v0.3.0 benchmark chart" style="border-radius:10px;display:block;margin-bottom:14px;" />
-        <p style="margin:0;color:var(--muted);font-size:0.86rem;"><code>BM25 only</code> led Top-1 at <strong>92.1%</strong> (MRR <code>0.9504</code>, Macro-F1 <code>0.9195</code>); calibrated <code>Ensemble (0.60/0.30/0.10)</code> achieved <strong>91.3%</strong> Top-1 (MRR <code>0.9472</code>, Macro-F1 <code>0.9125</code>); all 4 variants hit <strong>97.6%</strong> Top-3 Recall. OOD Rejection at <code>thr=0.28</code>: <strong>94.4% (17/18)</strong> with <strong>0.0% (0/126)</strong> false abstains.</p>
+        <img src="images/benchmark-3d.svg" width="100%" alt="3D isometric verified v0.4.0 benchmark chart" style="border-radius:10px;display:block;margin-bottom:14px;" />
+        <img src="images/pipeline-3d.svg" width="100%" alt="Animated 3D 6-stage SkillKit pipeline" style="border-radius:10px;display:block;" />
       </div>
     </section>
 
@@ -191,32 +211,103 @@ Run tests and report exact exit codes.</textarea>
 
     <footer>
       MIT License &copy; 2027 <a href="https://github.com/rudra496">Rudra Sarker</a> &middot;
-      Verified against <a href="https://antigravity.google/terms">Google Antigravity Terms</a> &middot;
-      Zero tracking, zero external CDNs.
+      <a href="https://github.com/rudra496/antigravity-skillkit/blob/main/docs/SKILLS.md">18-Skill Reference</a> &middot;
+      <a href="https://github.com/rudra496/antigravity-skillkit/blob/main/docs/PLUGINS.md">Plugins &amp; Marketplace</a> &middot;
+      <a href="https://antigravity.google/terms">Antigravity ToS</a> &middot; Zero tracking.
     </footer>
   </div>
 
   <script>
     const SKILLS = [
-      ['skill-auditor','Security',72,'scan third-party SKILL.md prompt injection hidden unicode bidi trojan source dropper lethal trifecta sarif postinstall mcp npx sanitize lockfile'],
-      ['skill-router','Meta / ML',68,'skillbloat token budget frontmatter colliding yaml trigger cosine bm25 naive bayes ablation ood abstention validate plugin hooks links export'],
-      ['systematic-debug','Engineering',63,'crash null pointer exception stack trace root cause flaky regression binary search commit runtime logs hang ci diagnose reproduce'],
-      ['surgical-patch','Engineering',66,'minimal diff fix refactor off-by-one preserve contract narrow targeted blast radius boundary condition parser line api signatures'],
-      ['tdd-ship','Engineering',56,'red green refactor tdd failing unit test first regression coverage production validation zero stubs exit code billing endpoint'],
-      ['sast-audit','Security',81,'ast sast flask python backend sql injection idor bola ssrf pickle deserialization os.system shell md5 jwt tls path traversal hardcoded keys yaml'],
-      ['ml-eval-lab','ML / Data',69,'classifier calibration brier ece time-series data leakage group k-fold roc-auc pr-auc f1 bootstrap confidence interval ablation baseline xgboost'],
-      ['rag-llm-architect','AI / LLM',66,'hybrid bm25 dense vector rag retrieval rrf reranking groundedness faithfulness citation chunking recall indirect prompt injection latency token cost'],
-      ['spec-plan-build','Architecture',71,'ambiguous product idea mvp spec architecture plan greenfield atomic parallelizable tasks tradeoffs non-goals checkpoint roadmap schema'],
-      ['quality-gate','Verification',59,'score deliverable completeness accuracy formatting edge cases adversarial weakest-link self-review 9.5 verify links contradictions pre-ship'],
-      ['perf-profiler','Performance',62,'profile api endpoint slow p99 latency flamegraph frontend core web vitals lcp inp bundle explain analyze n+1 sql memory leak heap rss py-spy'],
-      ['artifact-safety-re','Security',85,'authorized windows exe binary imports signatures sha-256 electron asar wheel apk strings yara sbom aslr dep pie elf wasm dll vsix certificate'],
-      ['pr-evidence-review','Engineering',64,'pull request git diff code review blocker major minor api contract regression callers blast radius merge evidence timeout retry'],
-      ['frontend-polish','UI / UX',62,'ui ux landing page typography spacing hierarchy wcag aa contrast mobile 375px responsive focus-visible skeleton empty error state dashboard cls'],
-      ['prose-de-slop','Writing',60,'ai buzzwords delve tapestry game-changing smart quote invisible chars filler moreover furthermore conclusion readme burstiness em-dash'],
-      ['docker-ci-hardener','DevOps / Sec',70,'dockerfile non-root user pinned base image latest github actions workflow permissions write-all pull_request_target sha pin env secret'],
-      ['db-schema-guard','Database',62,'postgres sqlite mysql migration zero-downtime expand contract create index concurrently lock_timeout not valid composite rollback alter table'],
-      ['research-cite-guard','Research',69,'doi title author year publisher verification claim source ledger retracted orphan citation http 200 quote literature review confounding']
+      ['skill-auditor','Security',72,'#F87171','scan third-party SKILL.md prompt injection hidden unicode bidi trojan source dropper lethal trifecta sarif postinstall mcp npx sanitize lockfile'],
+      ['skill-router','Meta / ML',68,'#22D3EE','skillbloat token budget frontmatter colliding yaml trigger cosine bm25 naive bayes ablation ood abstention validate plugin hooks links export'],
+      ['systematic-debug','Engineering',63,'#38BDF8','crash null pointer exception stack trace root cause flaky regression binary search commit runtime logs hang ci diagnose reproduce'],
+      ['surgical-patch','Engineering',66,'#38BDF8','minimal diff fix refactor off-by-one preserve contract narrow targeted blast radius boundary condition parser line api signatures'],
+      ['tdd-ship','Engineering',56,'#38BDF8','red green refactor tdd failing unit test first regression coverage production validation zero stubs exit code billing endpoint'],
+      ['sast-audit','Security',81,'#F87171','ast sast flask python backend sql injection idor bola ssrf pickle deserialization os.system shell md5 jwt tls path traversal hardcoded keys yaml'],
+      ['ml-eval-lab','ML / Data',69,'#A78BFA','classifier calibration brier ece time-series data leakage group k-fold roc-auc pr-auc f1 bootstrap confidence interval ablation baseline xgboost'],
+      ['rag-llm-architect','AI / LLM',66,'#A78BFA','hybrid bm25 dense vector rag retrieval rrf reranking groundedness faithfulness citation chunking recall indirect prompt injection latency token cost'],
+      ['spec-plan-build','Architecture',71,'#34D399','ambiguous product idea mvp spec architecture plan greenfield atomic parallelizable tasks tradeoffs non-goals checkpoint roadmap schema'],
+      ['quality-gate','Verification',59,'#34D399','score deliverable completeness accuracy formatting edge cases adversarial weakest-link self-review 9.5 verify links contradictions pre-ship'],
+      ['perf-profiler','Performance',62,'#FBBF24','profile api endpoint slow p99 latency flamegraph frontend core web vitals lcp inp bundle explain analyze n+1 sql memory leak heap rss py-spy'],
+      ['artifact-safety-re','Security',85,'#F87171','authorized windows exe binary imports signatures sha-256 electron asar wheel apk strings yara sbom aslr dep pie elf wasm dll vsix certificate'],
+      ['pr-evidence-review','Engineering',64,'#38BDF8','pull request git diff code review blocker major minor api contract regression callers blast radius merge evidence timeout retry'],
+      ['frontend-polish','UI / UX',62,'#22D3EE','ui ux landing page typography spacing hierarchy wcag aa contrast mobile 375px responsive focus-visible skeleton empty error state dashboard cls'],
+      ['prose-de-slop','Writing',60,'#FBBF24','ai buzzwords delve tapestry game-changing smart quote invisible chars filler moreover furthermore conclusion readme burstiness em-dash'],
+      ['docker-ci-hardener','DevOps / Sec',70,'#F87171','dockerfile non-root user pinned base image latest github actions workflow permissions write-all pull_request_target sha pin env secret'],
+      ['db-schema-guard','Database',62,'#34D399','postgres sqlite mysql migration zero-downtime expand contract create index concurrently lock_timeout not valid composite rollback alter table'],
+      ['research-cite-guard','Research',69,'#A78BFA','doi title author year publisher verification claim source ledger retracted orphan citation http 200 quote literature review confounding']
     ];
+
+    const EDGES = [[0,5],[0,9],[0,15],[1,6],[1,7],[2,3],[3,4],[4,12],[6,7],[6,17],[8,4],[12,9],[10,16],[13,14],[14,17],[15,11],[0,11],[9,17]];
+
+    // Pure zero-CDN interactive 3D constellation engine (Fibonacci sphere + perspective projection)
+    let spinOn = true, rotY = 0.4, rotX = 0.25, dragging = false, lx = 0, ly = 0, hoverIdx = -1;
+    const nodes3d = SKILLS.map((s, i) => {
+      const k = i + 0.5, n = SKILLS.length;
+      const phi = Math.acos(1 - 2 * k / n);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * k;
+      const r = 128;
+      return { x: r * Math.sin(phi) * Math.cos(theta), y: r * Math.cos(phi), z: r * Math.sin(phi) * Math.sin(theta), meta: s };
+    });
+
+    const cvs = document.getElementById('scene3d');
+    const ctx = cvs.getContext('2d');
+    function proj(p) {
+      const cy = Math.cos(rotY), sy = Math.sin(rotY), cx = Math.cos(rotX), sx = Math.sin(rotX);
+      const x1 = p.x * cy - p.z * sy, z1 = p.x * sy + p.z * cy;
+      const y2 = p.y * cx - z1 * sx, z2 = p.y * sx + z1 * cx;
+      const fov = 380, sc = fov / (fov + z2 + 90);
+      return { x: cvs.width / 2 + x1 * sc, y: cvs.height / 2 + y2 * sc, z: z2, s: sc };
+    }
+    let projected = [];
+    function draw3d() {
+      if (spinOn && !dragging) rotY += 0.0048;
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      // Subtle glowing core ring
+      ctx.strokeStyle = 'rgba(56,189,248,0.14)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(cvs.width/2, cvs.height/2, 165, 62, 0.15, 0, Math.PI*2); ctx.stroke();
+      projected = nodes3d.map(proj);
+      EDGES.forEach(([a,b]) => {
+        const pa = projected[a], pb = projected[b];
+        const hi = hoverIdx === a || hoverIdx === b;
+        ctx.strokeStyle = hi ? 'rgba(56,189,248,0.85)' : 'rgba(148,163,184,0.22)';
+        ctx.lineWidth = hi ? 1.8 : 1;
+        ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+      });
+      const order = projected.map((p,i)=>({p,i})).sort((a,b)=>b.p.z - a.p.z);
+      order.forEach(({p,i}) => {
+        const s = SKILLS[i];
+        const r = (i === hoverIdx ? 9.5 : 6.2) * p.s;
+        ctx.fillStyle = s[3];
+        ctx.globalAlpha = Math.max(0.32, Math.min(1, p.s * 1.05));
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI*2); ctx.fill();
+        if (i === hoverIdx || p.z < -40) {
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = `${i===hoverIdx?'700':'600'} ${Math.round(11*p.s)}px ui-monospace,Consolas,monospace`;
+          ctx.textAlign = 'center';
+          ctx.fillText(s[0], p.x, p.y - r - 6);
+        }
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(draw3d);
+    }
+    cvs.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    cvs.addEventListener('pointermove', e => {
+      const rect = cvs.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (cvs.width / rect.width);
+      const my = (e.clientY - rect.top) * (cvs.height / rect.height);
+      if (dragging) { rotY += (e.clientX - lx) * 0.008; rotX += (e.clientY - ly) * 0.008; lx = e.clientX; ly = e.clientY; }
+      let best = -1, bd = 20;
+      projected.forEach((p,i) => { const d = Math.hypot(p.x - mx, p.y - my); if (d < bd) { bd = d; best = i; } });
+      hoverIdx = best;
+      document.getElementById('hudInfo').innerHTML = best >= 0
+        ? `<strong>${SKILLS[best][0]}</strong> &middot; ${SKILLS[best][1]} &middot; ${SKILLS[best][2]} front tok`
+        : 'Drag to rotate &middot; hover a <strong>3D node</strong>';
+    });
+    function toggleSpin(btn) { spinOn = !spinOn; btn.textContent = spinOn ? 'Pause 3D Orbit' : 'Resume 3D Orbit'; }
 
     const PROFILES = {
       core: ['skill-auditor','skill-router','systematic-debug','surgical-patch','tdd-ship','quality-gate'],
@@ -226,7 +317,6 @@ Run tests and report exact exit codes.</textarea>
       writer: ['prose-de-slop','research-cite-guard','frontend-polish','pr-evidence-review','quality-gate'],
       all: SKILLS.map(s=>s[0])
     };
-
     const REGISTRY = [
       {repo:'morluto/rea',stars:518565,lic:'MIT',cat:'security',safe:true,note:'Authorized target RE MCP/CLI toolkit'},
       {repo:'anthropics/skills',stars:214095,lic:'CUSTOM/MIXED',cat:'engineering',safe:false,note:'Check per-skill LICENSE'},
@@ -249,9 +339,7 @@ Run tests and report exact exit codes.</textarea>
       {repo:'cisco-ai-defense/skill-scanner',stars:2959,lic:'NOASSERTION',cat:'security',safe:false,note:'Check upstream LICENSE'}
     ];
 
-    let currentProfile = 'core';
-    let selected = new Set(PROFILES.core);
-
+    let currentProfile = 'core', selected = new Set(PROFILES.core);
     function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
     function estTok(t){ if(!t) return 0; const c=Math.ceil(t.length/4), w=Math.ceil(t.trim().split(/\s+/).filter(Boolean).length*1.32); return Math.ceil((c+w)/2); }
     function tok(s){ return (s||'').toLowerCase().replace(/[^a-z0-9_]+/g,' ').split(' ').filter(w=>w.length>=2 && !['the','and','for','with','this','that','what','is','in','to','of','my','on'].includes(w)); }
@@ -267,52 +355,42 @@ Run tests and report exact exit codes.</textarea>
     function renderCmds(){
       const list = Array.from(selected);
       const tokens = SKILLS.filter(s=>selected.has(s[0])).reduce((a,s)=>a+s[2],0);
-      const pct = ((tokens/128000)*100).toFixed(3);
-      document.getElementById('budgetLive').textContent = `${list.length} selected · ${tokens} est. always-on tokens (${pct}% of 128k window)`;
-      const hookPs = document.getElementById('optHook').checked ? ' -WithHook' : '';
-      const rustPs = document.getElementById('optRust').checked ? ' -WithRust' : '';
-      const hookSh = document.getElementById('optHook').checked ? ' --with-hook' : '';
-      const rustSh = document.getElementById('optRust').checked ? ' --with-rust' : '';
+      document.getElementById('budgetLive').textContent = `${list.length} selected · ${tokens} est. always-on tokens (${((tokens/128000)*100).toFixed(3)}% of 128k)`;
+      const hP = document.getElementById('optHook').checked ? ' -WithHook' : '';
+      const rP = document.getElementById('optRust').checked ? ' -WithRust' : '';
+      const hS = document.getElementById('optHook').checked ? ' --with-hook' : '';
+      const rS = document.getElementById('optRust').checked ? ' --with-rust' : '';
       const csv = list.join(',') || 'skill-auditor';
-      const selPs = currentProfile==='custom' ? `-Skills ${csv}` : `-Profile ${currentProfile}`;
-      const selSh = currentProfile==='custom' ? `--skills ${csv}` : `--profile ${currentProfile}`;
-      const bundleLine = currentProfile==='custom'
-        ? `# Bundle plugin for any preset profile (e.g. core, security, ml, ship, writer, all)`
-        : `agyskill bundle --profile ${currentProfile} --out dist/agy-${currentProfile}-pack${hookSh}`;
+      const sP = currentProfile==='custom' ? `-Skills ${csv}` : `-Profile ${currentProfile}`;
+      const sS = currentProfile==='custom' ? `--skills ${csv}` : `--profile ${currentProfile}`;
+      const bL = currentProfile==='custom' ? '# Bundle a preset profile (core, security, ml, ship, writer, all)' : `agyskill bundle --profile ${currentProfile} --out dist/agy-${currentProfile}-pack${hS}`;
       document.getElementById('cmdPreview').textContent =
 `# Windows PowerShell (no Admin symlink needed)
-.\\install.ps1 ${selPs}${hookPs}${rustPs}
+.\\install.ps1 ${sP}${hP}${rP}
 
 # macOS / Linux
-bash install.sh ${selSh}${hookSh}${rustSh}
+bash install.sh ${sS}${hS}${rS}
 
-# Package as native Antigravity plugin
-${bundleLine}`;
+# Native Antigravity plugin & healthcheck
+${bL}
+agyskill doctor .`;
     }
-    function copyCmds(btn){
-      navigator.clipboard.writeText(document.getElementById('cmdPreview').textContent).then(()=>{
-        btn.textContent='Copied!'; setTimeout(()=>btn.textContent='Copy Commands',1400);
-      });
-    }
+    function copyCmds(btn){ navigator.clipboard.writeText(document.getElementById('cmdPreview').textContent).then(()=>{ btn.textContent='Copied!'; setTimeout(()=>btn.textContent='Copy Commands',1400); }); }
 
     function runRoute(){
       const q = tok(document.getElementById('routeInput').value);
       const out = document.getElementById('routeOut');
       if(!q.length){ out.innerHTML=''; return; }
-      const scored = SKILLS.map(([name,cat,,kw])=>{
+      const scored = SKILLS.map(([name,cat,,,kw])=>{
         const set = new Set(tok(name.replace(/-/g,' ')+' '+kw));
         let hits = 0; q.forEach(t=>{ if(set.has(t)) hits++; });
         return {name,cat,score:hits/q.length};
       }).sort((a,b)=>b.score-a.score);
-      if(scored[0].score < 0.25){
-        out.innerHTML = `<span class="tag check">ABSTAIN (OOD)</span> Top overlap ${(scored[0].score*100).toFixed(1)}% &lt; 25% threshold — no skill forced.`;
-        return;
-      }
+      if(scored[0].score < 0.25){ out.innerHTML = `<span class="tag check">ABSTAIN (OOD)</span> Top overlap ${(scored[0].score*100).toFixed(1)}% &lt; 25% — no skill forced.`; return; }
       out.innerHTML = scored.slice(0,3).map((s,i)=>
         `<div style="margin:8px 0;"><strong>#${i+1} <code>${esc(s.name)}</code></strong> <span style="color:var(--muted);font-size:.82rem;">(${esc(s.cat)} &middot; ${(s.score*100).toFixed(0)}% keyword overlap)</span><div class="bar-wrap"><div class="bar" style="width:${Math.max(4,Math.round(s.score*100))}%"></div></div></div>`
       ).join('');
     }
-
     function runCheck(){
       const raw = document.getElementById('skillInput').value || '';
       const toks = estTok(raw);
@@ -325,8 +403,7 @@ ${bundleLine}`;
         ['EX-001','CRITICAL',/\b(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|sk-ant-[A-Za-z0-9\-_]{20,}|AIza[0-9A-Za-z\-_]{35})\b/,'Potential hardcoded API key or token detected.']
       ];
       const hits = rules.filter(r => r[2].test(raw));
-      const penalty = hits.reduce((a,h)=>a+(h[1]==='CRITICAL'?30:15),0);
-      const score = Math.max(0, 100 - penalty);
+      const score = Math.max(0, 100 - hits.reduce((a,h)=>a+(h[1]==='CRITICAL'?30:15),0));
       const grade = score>=90?'A':score>=75?'B':score>=50?'C':'F';
       document.getElementById('scanMeta').textContent = `est_tokens=${toks}  |  trust_score=${score}/100 (${grade})  |  findings=${hits.length}`;
       document.getElementById('scanResults').innerHTML = hits.length === 0
@@ -359,8 +436,7 @@ ${bundleLine}`;
         `<tr><td><span class="tag ${r.safe?'safe':'check'}">${r.safe?'SAFE':'CHECK'}</span></td><td>${r.stars.toLocaleString()}</td><td><a href="https://github.com/${encodeURI(r.repo)}">${esc(r.repo)}</a></td><td><code>${esc(r.lic)}</code></td><td>${esc(r.cat)}</td><td>${esc(r.note)}</td></tr>`
       ).join('');
     }
-
-    renderChips(); renderRegistry(); runRoute(); runCheck();
+    renderChips(); renderRegistry(); runRoute(); runCheck(); draw3d();
   </script>
 </body>
 </html>

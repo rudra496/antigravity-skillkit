@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SkillKit logo">
+  <defs>
+    <linearGradient id="lbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071120"/>
+      <stop offset="100%" stop-color="#0C2A3E"/>
+    </linearGradient>
+    <linearGradient id="topFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0C4A6E"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#065F46"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#lbg)"/>
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="10 10"/>
+  <polygon points="256,88 396,168 256,248 116,168" fill="url(#topFace)"/>
+  <polygon points="116,168 256,248 256,412 116,332" fill="url(#leftFace)"/>
+  <polygon points="396,168 256,248 256,412 396,332" fill="url(#rightFace)"/>
+  <path d="M214 168 L244 198 L302 140" fill="none" stroke="#08101E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="248" r="10" fill="#F8FAFC"/>
+</svg>

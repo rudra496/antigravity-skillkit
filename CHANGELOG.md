@@ -1,26 +1,20 @@
 # Changelog
 
-## v0.3.0 — 2027-01-01
+## v0.4.0 — 2027-01-01
 ### Added
-- **6 new universal 80/20 skills (18 total, 6 focused profiles ≤ 6 skills each):**
-  - `pr-evidence-review` — adversarial PR diff review with caller blast-radius & merge evidence.
-  - `frontend-polish` — UI/UX hierarchy, typography, WCAG 2.2 AA contrast, responsive states & motion hygiene.
-  - `prose-de-slop` + stdlib [`slop_check.py`](skills/prose-de-slop/scripts/slop_check.py) — offline AI-cliché, burstiness & hidden-char linter.
-  - `docker-ci-hardener` + stdlib [`ci_audit.py`](skills/docker-ci-hardener/scripts/ci_audit.py) — Dockerfile & GitHub Actions least-privilege/supply-chain auditor.
-  - `db-schema-guard` — zero-downtime expand-and-contract SQL migrations & lock-timeout safety.
-  - `research-cite-guard` — primary-source DOI/URL verification & claim-to-source ledger workflow.
-- **3 new `agyskill` subcommands (16 total, still 0 extra crates):**
-  - `agyskill bundle --profile <p> --out <dir> [--with-hook]` — builds standalone validated Antigravity plugin folders from canonical `skills/` (zero duplicate files in git).
-  - `agyskill diff <old> <new>` — supply-chain upgrade diff gate tracking trust-score delta, new findings, SHA-256 modified files, and frontmatter token delta (exits `1` on regression).
-  - `agyskill report [path] [-o scorecard.md]` — PR-ready Markdown security, token-budget & collision scorecard.
-- **Ecosystem integrations for adoption & CI:**
-  - Composite **GitHub Action** ([`action.yml`](action.yml)) with SARIF output, optional `validate` & `lockfile` verification, and `$GITHUB_STEP_SUMMARY`.
-  - [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) template (`audit`, `sanitize`, `validate`).
-  - [`plugins/README.md`](plugins/README.md) modular plugin packaging guide.
-- **Expanded 144-case hard ML benchmark** (`126` in-domain across 18 skills + `18` OOD `ABSTAIN`), `docs/images/benchmark-chart.svg`, and interactive **Custom Profile / Plugin / Action Builder** in `docs/index.html`.
+- **2 new `agyskill` commands (`18` total, `0` new crates):**
+  - `agyskill graph [path] [--threshold 0.15] [--format mermaid|dot|json]` — skill topology & TF-IDF cosine overlap graph exporter.
+  - `agyskill doctor [path] [--format text|json]` — end-to-end healthcheck verifying `node`/`python`/`git`/`cargo`, `validate`, `audit`, `sanitize`, `agyskill.lock.json`, and live `guard_hook.js` BOM deny-probe.
+- **Official Antigravity Marketplace readiness:** `plugin.json` renamed `skillkit` (`displayName: "SkillKit"`, `$schema`, `version`, `description`, `suggestedPrompts`, bundled square `assets/logo.svg`) to comply with official Marketplace branding guidelines; verified via `agy plugin validate --strict .`.
+- **SHA-pinned CI & Release workflows:** Pinned every third-party & core GitHub Action in `ci.yml` and `release.yml` to exact 40-char commit SHAs (`ci_audit.py .` → `0` findings).
+- **3D Visuals & Interactive Explorer:** Animated 3D isometric SVGs (`hero-3d.svg`, `pipeline-3d.svg`, `benchmark-3d.svg`), ready-to-upload `social-card.png` (`1280×640`), and an interactive **zero-CDN 3D Skill Constellation** `<canvas>` on GitHub Pages.
+- **Deep Docs & Community Kit:** `docs/SKILLS.md`, `docs/PLUGINS.md`, `docs/DRAFT_POSTS.md`, `SUPPORT.md`, `ROADMAP.md`, `.github/dependabot.yml`, and `.github/ISSUE_TEMPLATE/config.yml`.
+
+## v0.3.0 — 2027-01-01
+- 6 new skills (`18` total), `bundle`/`diff`/`report`, composite `action.yml`, `.pre-commit-hooks.yaml`, `plugins/README.md`, `144`-case hard benchmark, prebuilt 3-OS release assets.
 
 ## v0.2.0 — 2027-01-01
-- Pure-Rust FIPS 180-4 SHA-256 (`sha256.rs`), `lock`/`verify` lockfile, `sanitize`, `init`, `badge`, `export`, `.agyskillignore`, `release.yml`, `audit.rs` JS/MCP/postinstall rules, `sast_audit.py` v0.2.0 (2-hop SQLi, TLS, JWT, path traversal, SARIF 2.1.0), `guard_hook.js` v0.2.0 (LOLBins, exfil, `--explain`), calibrated ensemble + OOD abstention (`96`-case benchmark).
+- Pure-Rust FIPS 180-4 SHA-256, `lock`/`verify`, `sanitize`, `init`, `badge`, `export`, `.agyskillignore`, `release.yml`, JS/MCP/postinstall audit rules, `sast_audit.py` v0.2.0, `guard_hook.js` v0.2.0, ML ablation & OOD abstention.
 
 ## v0.1.0 — 2027-01-01
-- Initial release: `agyskill` Rust CLI, 12 universal 80/20 skills, `sast_audit.py`, `ml_metrics.py`, `guard_hook.js`, `install.ps1`/`install.sh`, `COMPLIANCE.md`, `CREDITS.md`, interactive GitHub Pages site, and Ubuntu/Windows CI.
+- Initial release: `agyskill` Rust CLI, 12 skills, `sast_audit.py`, `ml_metrics.py`, `guard_hook.js`, Windows/POSIX installers, CI.

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 220" width="1160" height="220" role="img" aria-label="Animated 3D isometric 6-stage SkillKit pipeline">
+  <defs>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#07101F"/>
+      <stop offset="50%" stop-color="#0B182E"/>
+      <stop offset="100%" stop-color="#061D29"/>
+    </linearGradient>
+    <linearGradient id="pLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1160" height="220" rx="14" fill="url(#pbg)"/>
+  <line x1="90" y1="108" x2="1070" y2="108" stroke="url(#pLine)" stroke-width="3" stroke-opacity="0.35"/>
+  <!-- Animated traveling data packet -->
+  <circle r="6" cy="108" fill="#6EE7B7">
+    <animate attributeName="cx" values="90;1070;90" dur="5.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.2;1;1;0.2" dur="5.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4.5" cy="108" fill="#7DD3FC">
+    <animate attributeName="cx" values="90;1070" dur="3.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" text-anchor="middle">
+    <!-- 6 3D isometric stage cards -->
+    <g transform="translate(105,108)">
+      <polygon points="0,-54 74,-20 0,14 -74,-20" fill="#0F2A44" stroke="#38BDF8"/>
+      <polygon points="-74,-20 0,14 0,32 -74,-2" fill="#081C30"/>
+      <polygon points="74,-20 0,14 0,32 74,-2" fill="#0B3B5C"/>
+      <text y="-16" fill="#7DD3FC" font-size="12" font-weight="700">1. AUDIT</text>
+      <text y="62" fill="#94A3B8" font-size="10.5">SARIF · Trifecta</text>
+    </g>
+    <g transform="translate(295,108)">
+      <polygon points="0,-54 74,-20 0,14 -74,-20" fill="#0F2A44" stroke="#22D3EE"/>
+      <polygon points="-74,-20 0,14 0,32 -74,-2" fill="#081C30"/>
+      <polygon points="74,-20 0,14 0,32 74,-2" fill="#0E5A6C"/>
+      <text y="-16" fill="#67E8F9" font-size="12" font-weight="700">2. SANITIZE</text>
+      <text y="62" fill="#94A3B8" font-size="10.5">ZWSP · Bidi Strip</text>
+    </g>
+    <g transform="translate(485,108)">
+      <polygon points="0,-54 74,-20 0,14 -74,-20" fill="#102C42" stroke="#38BDF8"/>
+      <polygon points="-74,-20 0,14 0,32 -74,-2" fill="#091B2C"/>
+      <polygon points="74,-20 0,14 0,32 74,-2" fill="#0F4C75"/>
+      <text y="-16" fill="#BAE6FD" font-size="12" font-weight="700">3. LOCK</text>
+      <text y="62" fill="#94A3B8" font-size="10.5">FIPS SHA-256</text>
+    </g>
+    <g transform="translate(675,108)">
+      <polygon points="0,-54 74,-20 0,14 -74,-20" fill="#1A2648" stroke="#A78BFA"/>
+      <polygon points="-74,-20 0,14 0,32 -74,-2" fill="#121833"/>
+      <polygon points="74,-20 0,14 0,32 74,-2" fill="#3B2F63"/>
+      <text y="-16" fill="#C4B5FD" font-size="12" font-weight="700">4. DIFF</text>
+      <text y="62" fill="#94A3B8" font-size="10.5">Upgrade Gate</text>
+    </g>
+    <g transform="translate(865,108)">
+      <polygon points="0,-54 74,-20 0,14 -74,-20" fill="#0D2F3A" stroke="#2DD4BF"/>
+      <polygon points="-74,-20 0,14 0,32 -74,-2" fill="#07222B"/>
+      <polygon points="74,-20 0,14 0,32 74,-2" fill="#0F5A58"/>
+      <text y="-16" fill="#5EEAD4" font-size="12" font-weight="700">5. ML ROUTE</text>
+      <text y="62" fill="#94A3B8" font-size="10.5">Graph · OOD 94.4%</text>
+    </g>
+    <g transform="translate(1055,108)">
+      <polygon points="0,-54 74,-20 0,14 -74,-20" fill="#0A3327" stroke="#34D399"/>
+      <polygon points="-74,-20 0,14 0,32 -74,-2" fill="#05211A"/>
+      <polygon points="74,-20 0,14 0,32 74,-2" fill="#047857"/>
+      <text y="-16" fill="#6EE7B7" font-size="12" font-weight="700">6. BUNDLE</text>
+      <text y="62" fill="#94A3B8" font-size="10.5">Plugins · CI · IDEs</text>
+    </g>
+  </g>
+</svg>

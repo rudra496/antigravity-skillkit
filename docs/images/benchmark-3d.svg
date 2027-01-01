@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 380" width="1120" height="380" role="img" aria-label="3D isometric animated benchmark chart of verified v0.4.0 metrics">
+  <rect width="1120" height="380" rx="14" fill="#07101F"/>
+  <g font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+    <text x="42" y="42" fill="#F8FAFC" font-size="19" font-weight="700">3D Verified Benchmark Deck — 144-Case Hard LOO-CV &amp; Efficiency</text>
+    <text x="42" y="65" fill="#94A3B8" font-size="12.5">18 skills · 126 in-domain prompts + 18 out-of-domain ABSTAIN · zero train/test leakage · 0.0% false-abstain</text>
+  </g>
+
+  <!-- Floor grid lines -->
+  <g stroke="#1E293B" stroke-width="1" stroke-dasharray="4 6">
+    <line x1="60" y1="110" x2="1060" y2="110"/>
+    <line x1="60" y1="160" x2="1060" y2="160"/>
+    <line x1="60" y1="210" x2="1060" y2="210"/>
+    <line x1="60" y1="260" x2="1060" y2="260"/>
+    <line x1="60" y1="310" x2="1060" y2="310"/>
+  </g>
+  <g fill="#64748B" font-family="ui-monospace,Consolas,monospace" font-size="10.5">
+    <text x="26" y="114">100%</text>
+    <text x="32" y="164">75%</text>
+    <text x="32" y="214">50%</text>
+    <text x="32" y="264">25%</text>
+    <text x="38" y="314">0%</text>
+  </g>
+
+  <!-- 3D extruded isometric columns (base y=310, height = pct * 2.0) -->
+  <g font-family="ui-monospace,Consolas,monospace" text-anchor="middle">
+    <!-- Self-Audit 100% (h=200) -->
+    <g transform="translate(130,0)">
+      <polygon points="-28,110 28,110 44,96 -12,96" fill="#6EE7B7"/>
+      <rect x="-28" y="110" width="56" height="200" fill="#10B981"/>
+      <polygon points="28,110 44,96 44,296 28,310" fill="#047857"/>
+      <text x="4" y="88" fill="#6EE7B7" font-size="13" font-weight="700">100%</text>
+      <text x="4" y="334" fill="#E2E8F0" font-size="11.5" font-weight="600">Self-Audit</text>
+      <text x="4" y="350" fill="#64748B" font-size="10">Grade A</text>
+    </g>
+
+    <!-- Top-3 Recall 97.6% (h=195) -->
+    <g transform="translate(268,0)">
+      <polygon points="-28,115 28,115 44,101 -12,101" fill="#5EEAD4"/>
+      <rect x="-28" y="115" width="56" height="195" fill="#14B8A6"/>
+      <polygon points="28,115 44,101 44,296 28,310" fill="#0F766E"/>
+      <text x="4" y="93" fill="#5EEAD4" font-size="13" font-weight="700">97.6%</text>
+      <text x="4" y="334" fill="#E2E8F0" font-size="11.5" font-weight="600">Top-3 Recall</text>
+      <text x="4" y="350" fill="#64748B" font-size="10">All 4 models</text>
+    </g>
+
+    <!-- OOD Rejection 94.4% (h=189) -->
+    <g transform="translate(406,0)">
+      <polygon points="-28,121 28,121 44,107 -12,107" fill="#67E8F9"/>
+      <rect x="-28" y="121" width="56" height="189" fill="#06B6D4"/>
+      <polygon points="28,121 44,107 44,296 28,310" fill="#0E7490"/>
+      <text x="4" y="99" fill="#67E8F9" font-size="13" font-weight="700">94.4%</text>
+      <text x="4" y="334" fill="#E2E8F0" font-size="11.5" font-weight="600">OOD Reject</text>
+      <text x="4" y="350" fill="#64748B" font-size="10">17/18 (thr 0.28)</text>
+    </g>
+
+    <!-- BM25 Top-1 92.1% (h=184) -->
+    <g transform="translate(544,0)">
+      <polygon points="-28,126 28,126 44,112 -12,112" fill="#7DD3FC"/>
+      <rect x="-28" y="126" width="56" height="184" fill="#0EA5E9"/>
+      <polygon points="28,126 44,112 44,296 28,310" fill="#0369A1"/>
+      <text x="4" y="104" fill="#7DD3FC" font-size="13" font-weight="700">92.1%</text>
+      <text x="4" y="334" fill="#E2E8F0" font-size="11.5" font-weight="600">BM25 Top-1</text>
+      <text x="4" y="350" fill="#64748B" font-size="10">MRR 0.9504</text>
+    </g>
+
+    <!-- Ensemble Top-1 91.3% (h=183) -->
+    <g transform="translate(682,0)">
+      <polygon points="-28,127 28,127 44,113 -12,113" fill="#93C5FD"/>
+      <rect x="-28" y="127" width="56" height="183" fill="#3B82F6"/>
+      <polygon points="28,127 44,113 44,296 28,310" fill="#1D4ED8"/>
+      <text x="4" y="105" fill="#93C5FD" font-size="13" font-weight="700">91.3%</text>
+      <text x="4" y="334" fill="#E2E8F0" font-size="11.5" font-weight="600">Ensemble</text>
+      <text x="4" y="350" fill="#64748B" font-size="10">MRR 0.9472</text>
+    </g>
+
+    <!-- NB Top-1 89.7% (h=179) -->
+    <g transform="translate(820,0)">
+      <polygon points="-28,131 28,131 44,117 -12,117" fill="#C4B5FD"/>
+      <rect x="-28" y="131" width="56" height="179" fill="#7C3AED"/>
+      <polygon points="28,131 44,117 44,296 28,310" fill="#5B21B6"/>
+      <text x="4" y="109" fill="#C4B5FD" font-size="13" font-weight="700">89.7%</text>
+      <text x="4" y="334" fill="#E2E8F0" font-size="11.5" font-weight="600">NB Top-1</text>
+      <text x="4" y="350" fill="#64748B" font-size="10">MRR 0.9345</text>
+    </g>
+
+    <!-- Context Saved 90.7% (h=181) -->
+    <g transform="translate(958,0)">
+      <polygon points="-28,129 28,129 44,115 -12,115" fill="#FDE68A"/>
+      <rect x="-28" y="129" width="56" height="181" fill="#F59E0B"/>
+      <polygon points="28,129 44,115 44,296 28,310" fill="#B45309"/>
+      <text x="4" y="107" fill="#FDE68A" font-size="13" font-weight="700">90.7%</text>
+      <text x="4" y="334" fill="#E2E8F0" font-size="11.5" font-weight="600">Tok Saved</text>
+      <text x="4" y="350" fill="#64748B" font-size="10">1,205 vs 13,007</text>
+    </g>
+  </g>
+  <!-- Animated scanning sheen across chart -->
+  <rect x="60" y="90" width="90" height="225" fill="#38BDF8" opacity="0.06">
+    <animate attributeName="x" values="60;1000;60" dur="7s" repeatCount="indefinite"/>
+  </rect>
+</svg>

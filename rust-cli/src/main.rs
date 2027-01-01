@@ -2,6 +2,7 @@ mod audit;
 mod budget;
 mod common;
 mod export;
+mod graph_doctor;
 mod lockfile;
 mod ml_router;
 mod ops;
@@ -89,6 +90,22 @@ enum Commands {
         name: Option<String>,
         #[arg(long)]
         with_hook: bool,
+    },
+    /// Generate a skill topology & TF-IDF overlap graph (Mermaid, Graphviz DOT, or JSON).
+    Graph {
+        #[arg(default_value = ".")]
+        path: PathBuf,
+        #[arg(long, default_value_t = 0.15)]
+        threshold: f64,
+        #[arg(long, default_value = "mermaid")]
+        format: String,
+    },
+    /// Run a complete environment, toolchain, audit, lockfile & live guard_hook healthcheck.
+    Doctor {
+        #[arg(default_value = ".")]
+        path: PathBuf,
+        #[arg(long, default_value = "text")]
+        format: String,
     },
     /// Generate a PR-ready Markdown security, token-budget & collision scorecard.
     Report {
@@ -317,6 +334,29 @@ fn main() {
                 process::exit(2);
             }
         },
+        Commands::Graph {
+            path,
+            threshold,
+            format,
+        } => {
+            let g = graph_doctor::build_graph(&path, threshold);
+            match format.to_ascii_lowercase().as_str() {
+                "json" => println!("{}", serde_json::to_string_pretty(&g).unwrap()),
+                "dot" => println!("{}", graph_doctor::render_graph_dot(&g)),
+                _ => println!("{}", graph_doctor::render_graph_mermaid(&g)),
+            }
+        }
+        Commands::Doctor { path, format } => {
+            let report = graph_doctor::run_doctor(&path);
+            if format.eq_ignore_ascii_case("json") {
+                println!("{}", serde_json::to_string_pretty(&report).unwrap());
+            } else {
+                graph_doctor::render_doctor(&report);
+            }
+            if !report.ok {
+                process::exit(1);
+            }
+        }
         Commands::Report {
             path,
             exclude,

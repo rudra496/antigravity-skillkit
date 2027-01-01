@@ -1,105 +1,130 @@
 <div align="center">
 
-<img src="docs/images/hero-banner.svg" width="100%" alt="antigravity-skillkit v0.3.0 — Offline Rust CLI (16 subcommands), GitHub Action, native Antigravity plugins, and 18 universal 80/20 skills" />
+<a href="https://rudrasarker.is-a.dev/antigravity-skillkit/">
+  <img src="docs/images/hero-3d.svg" width="100%" alt="antigravity-skillkit v0.4.0 — 3D animated architecture banner" />
+</a>
+
+<br /><br />
+
+<p>
+  <a href="https://github.com/rudra496/antigravity-skillkit/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/rudra496/antigravity-skillkit/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI status" /></a>
+  <a href="https://github.com/rudra496/antigravity-skillkit/releases/latest"><img src="https://img.shields.io/github/v/release/rudra496/antigravity-skillkit?style=for-the-badge&color=0EA5E9" alt="Latest release" /></a>
+  <a href="https://github.com/rudra496/antigravity-skillkit/stargazers"><img src="https://img.shields.io/github/stars/rudra496/antigravity-skillkit?style=for-the-badge&color=F59E0B" alt="GitHub stars" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/rudra496/antigravity-skillkit?style=for-the-badge&color=10B981" alt="MIT license" /></a>
+  <img src="docs/images/badge-audit.svg" alt="agyskill audit 100/100 (A)" />
+  <img src="docs/images/badge-budget.svg" alt="SkillBloat saved 90.7%" />
+</p>
+
+<p>
+  <strong>Stop installing blind <code>SKILL.md</code> dumps. Audit, sanitize, lock, diff, graph, bundle, and route with one offline Rust CLI.</strong><br />
+  18 universal 80/20 skills &middot; 6 native Antigravity plugins (<code>SkillKit</code>) &middot; 18 Rust subcommands &middot; composite GitHub Action &middot; 4 zero-dep Python scripts &middot; fail-safe <code>PreToolUse</code> hook.
+</p>
+
+<p>
+  <a href="https://rudrasarker.is-a.dev/antigravity-skillkit/"><strong>3D Constellation &amp; Builder</strong></a> &nbsp;&middot;&nbsp;
+  <a href="#quick-install"><strong>Install</strong></a> &nbsp;&middot;&nbsp;
+  <a href="#plugins--marketplaces"><strong>Plugins</strong></a> &nbsp;&middot;&nbsp;
+  <a href="#github-action--pre-commit"><strong>CI Action</strong></a> &nbsp;&middot;&nbsp;
+  <a href="#agyskill-cli-18-subcommands"><strong>18 Commands</strong></a> &nbsp;&middot;&nbsp;
+  <a href="#18-universal-8020-skills"><strong>18 Skills</strong></a> &nbsp;&middot;&nbsp;
+  <a href="#verified-v040-benchmarks"><strong>Benchmarks</strong></a> &nbsp;&middot;&nbsp;
+  <a href="#contributing"><strong>Contribute</strong></a>
+</p>
 
 <br />
 
-<p>
-  <img src="docs/images/badge-audit.svg" alt="agyskill audit 100/100 (A)" />
-  &nbsp;
-  <img src="docs/images/badge-budget.svg" alt="SkillBloat saved 90.7% (1205 tokens)" />
-</p>
-
-<p>
-  <strong>Audit skills. Sanitize Trojan-Source Unicode. Pin SHA-256 lockfiles. Diff upgrades. Bundle native plugins.</strong><br />
-  Offline Rust CLI (<code>agyskill</code> v0.3.0, <strong>3.08 MB</strong>, 16 subcommands) + composite <strong>GitHub Action</strong> + <code>PreToolUse</code> command guard + <strong>18 universal 80/20 skills</strong> across 6 focused profiles for <strong>Antigravity IDE</strong>, Claude Code, Codex, Cursor, Windsurf &amp; Gemini CLI.
-</p>
-
-<p>
-  <a href="https://rudrasarker.is-a.dev/antigravity-skillkit/"><strong>Interactive Builder &amp; Sandbox</strong></a> &nbsp;&middot;&nbsp;
-  <a href="#quick-install"><strong>Install</strong></a> &nbsp;&middot;&nbsp;
-  <a href="#github-action--pre-commit"><strong>CI Action</strong></a> &nbsp;&middot;&nbsp;
-  <a href="#agyskill-cli-16-subcommands"><strong>16 Commands</strong></a> &nbsp;&middot;&nbsp;
-  <a href="#18-universal-8020-skills"><strong>18 Skills</strong></a> &nbsp;&middot;&nbsp;
-  <a href="#verified-v030-benchmarks"><strong>Benchmarks</strong></a> &nbsp;&middot;&nbsp;
-  <a href="COMPLIANCE.md"><strong>Google ToS</strong></a>
-</p>
+<img src="docs/images/pipeline-3d.svg" width="100%" alt="Animated 3D isometric 6-stage SkillKit pipeline: Audit, Sanitize, Lock, Diff, ML Route, Bundle" />
 
 </div>
 
 ---
 
-## Why `antigravity-skillkit`
+## Why Teams Switch to `antigravity-skillkit`
 
-Community `SKILL.md` packs fail in three real-world ways: **supply-chain risk** (hidden/bidi Unicode, prompt-injection overrides, droppers, `postinstall` hooks, unpinned `npx -y` MCP servers, Lethal Trifecta), **SkillBloat & trigger collisions** (40+ skills degrading baseline context and misfiring), and **single-OS bash assumptions** (breaking Windows without Developer Mode).
+Community AI agent skills (`SKILL.md` + helper scripts) behave like **executable dependencies**, not harmless text. Mounting random packs creates three measurable failures:
 
-| Feature | Plain `SKILL.md` dumps | Scanner-only tools | `antigravity-skillkit` v0.3.0 |
+1. **Supply-chain threats:** Hidden/Trojan-Source bidi Unicode (`CVE-2021-42574`), prompt-injection hierarchy hijacks, remote shell droppers, `package.json` `postinstall` hooks, unpinned `npx -y` MCP servers, secrets, and the *Lethal Trifecta* (private data + untrusted input + outbound egress).
+2. **SkillBloat & trigger collisions:** Globally mounting 40+ skill descriptions burns baseline tokens on every turn, triggers overlapping workflows, and forces unrelated queries onto random skills.
+3. **Single-OS bash scripts:** Symlink-only installers fail on Windows without Developer Mode, omit Antigravity's native `plugin.json` / `hooks.json` / `skills.json` schema, and skip automated evaluation or tamper verification.
+
+| Capability | Plain `SKILL.md` lists | Scanner-only CLIs | `antigravity-skillkit` v0.4.0 |
 | --- | :---: | :---: | :---: |
 | Offline audit + SARIF 2.1.0 + Lethal Trifecta + MCP/JS rules | No | Yes | **Yes (`audit`)** |
 | Trojan-Source bidi / ZWSP / mid-file BOM auto-sanitizer | No | Rare | **Yes (`sanitize`)** |
 | Pure-Rust FIPS 180-4 SHA-256 lockfile + upgrade diff gate | No | No | **Yes (`lock` / `verify` / `diff`)** |
-| Native Antigravity plugin bundler + drop-in GitHub Action | No | Partial | **Yes (`bundle` / `action.yml`)** |
-| SkillBloat token auditor + PR-ready Markdown scorecard | No | No | **Yes (`budget` / `report`)** |
-| Calibrated ML router + 4-model ablation + OOD abstention | No | No | **Yes (`collide` / `route` / `eval`)** |
-| Multi-IDE exporter (`cursor`, `windsurf`, `codex`, `claude`) | Rare | No | **Yes (`export`)** |
+| Skill topology graph (Mermaid/DOT/JSON) + live `doctor` | No | No | **Yes (`graph` / `doctor`)** |
+| Native Antigravity plugin (`SkillKit`) + composite GitHub Action | No | Partial | **Yes (`bundle` / `action.yml`)** |
+| Calibrated ML router + 4-model LOO-CV ablation + OOD reject | No | No | **Yes (`collide` / `route` / `eval`)** |
+| SHA-pinned CI/Release workflows + 3-OS prebuilt binaries | Rare | Some | **Yes (`SHA256SUMS.txt`)** |
 | Windows `install.ps1` (no admin symlink) + `install.sh` | Rare | N/A | **Yes (6 lean profiles)** |
-
-<p align="center">
-  <img src="docs/images/architecture.svg" width="100%" alt="antigravity-skillkit 4-stage architecture" />
-</p>
 
 ---
 
 ## Quick Install
 
-### Windows (PowerShell — no Admin or Developer Mode required)
+### Option 1: Native Antigravity Plugin (`agy` CLI)
 
-```powershell
+```bash
 git clone https://github.com/rudra496/antigravity-skillkit.git
 cd antigravity-skillkit
+agy plugin validate --strict .
+agy plugin install .
+```
 
+### Option 2: Prebuilt Rust Binaries (Zero Rust Toolchain Needed)
+
+Download directly from [GitHub Releases](https://github.com/rudra496/antigravity-skillkit/releases/latest) (verify against `SHA256SUMS.txt`):
+- **Windows x86_64:** `agyskill-windows-x86_64.zip`
+- **Linux x86_64:** `agyskill-linux-x86_64.tar.gz`
+- **macOS ARM64:** `agyskill-macos-arm64.tar.gz`
+
+### Option 3: Selective Profile Installer (Windows PowerShell & POSIX Bash)
+
+```powershell
+# Windows (no Admin or Developer Mode symlink required)
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Profile core
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Profile security -WithRust -WithHook
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Skills skill-auditor,sast-audit,ml-eval-lab -Target "$PWD\.agents\skills"
 ```
 
-### macOS / Linux (Bash)
-
 ```bash
-git clone https://github.com/rudra496/antigravity-skillkit.git
-cd antigravity-skillkit
-
+# macOS / Linux (or any SKILL.md agent: Claude Code, Codex, Cursor, Windsurf)
 bash install.sh --profile core
 bash install.sh --profile security --with-rust --with-hook
 bash install.sh --profile ship --target ~/.claude/skills --copy
 ```
 
-### 6 Focused 80/20 Profiles (keep mounted context lean)
+---
 
-| Profile | Skills | Included |
-| --- | ---: | --- |
-| `core` *(default)* | 6 | `skill-auditor`, `skill-router`, `systematic-debug`, `surgical-patch`, `tdd-ship`, `quality-gate` |
-| `security` | 6 | `skill-auditor`, `sast-audit`, `artifact-safety-re`, `docker-ci-hardener`, `systematic-debug`, `quality-gate` |
-| `ml` | 6 | `ml-eval-lab`, `rag-llm-architect`, `research-cite-guard`, `skill-router`, `perf-profiler`, `quality-gate` |
-| `ship` | 6 | `spec-plan-build`, `tdd-ship`, `surgical-patch`, `pr-evidence-review`, `db-schema-guard`, `quality-gate` |
-| `writer` | 5 | `prose-de-slop`, `research-cite-guard`, `frontend-polish`, `pr-evidence-review`, `quality-gate` |
-| `all` | 18 | All 18 universal skills |
+## Plugins & Marketplaces
 
-Package any profile into a standalone native Antigravity plugin folder (zero duplicate files in git — see [plugins/README.md](plugins/README.md)):
+Full guide: **[docs/PLUGINS.md](docs/PLUGINS.md)** · Bundler docs: **[plugins/README.md](plugins/README.md)**.
+
+`plugin.json` follows official Google Antigravity Marketplace rules (`name: "skillkit"`, `displayName: "SkillKit"`, bundled 1:1 logo [`assets/logo.svg`](assets/logo.svg), `$schema`, `suggestedPrompts`). Build lean standalone plugins straight from canonical `skills/` (zero duplicate Markdown in git):
+
+| Profile | Plugin Output | Skills | Always-On Est. Tokens | Focus |
+| --- | --- | ---: | ---: | --- |
+| `core` *(default)* | `agy-core-pack` | 6 | `384` | Audit, route, debug, surgical fix, TDD, quality gate |
+| `security` | `agy-security-pack` | 6 | `430` | Pre-install audit, SAST, binary triage, Docker/CI, debug, gate |
+| `ml` | `agy-ml-pack` | 6 | `393` | ML eval/calibration, RAG/LLM, cite guard, router, perf, gate |
+| `ship` | `agy-ship-pack` | 6 | `378` | Spec/plan, TDD, surgical fix, PR review, DB migrations, gate |
+| `writer` | `agy-writer-pack` | 5 | `314` | Prose de-slop, cite guard, UI/UX polish, PR review, gate |
+| `all` | `agy-all-pack` | 18 | `1,205` | Full 80/20 universal suite (`0.941%` of 128k context) |
 
 ```bash
 agyskill bundle --profile security --out dist/agy-security-pack --with-hook
 agyskill validate dist/agy-security-pack
+agyskill export . --target cursor -o .cursor/rules/skillkit.mdc   # also: windsurf, codex, agents, claude, json
 ```
 
 ---
 
 ## GitHub Action & Pre-Commit
 
-Drop [`action.yml`](action.yml) into any repository to gate third-party skills or AI agent configs in CI:
+Drop [`action.yml`](action.yml) into any repository to gate skills, plugins, and agent configs in CI (and emit SARIF 2.1.0 + step summaries):
 
 ```yaml
-- uses: rudra496/antigravity-skillkit@v0.3.0
+- uses: rudra496/antigravity-skillkit@v0.4.0
   with:
     path: .
     fail-on: high
@@ -108,31 +133,40 @@ Drop [`action.yml`](action.yml) into any repository to gate third-party skills o
     lockfile: agyskill.lock.json
 ```
 
-Local pre-commit hooks: copy [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml) (`audit`, `sanitize`, `validate`). Release tag workflow ([`.github/workflows/release.yml`](.github/workflows/release.yml)) publishes stripped Linux, macOS ARM64 & Windows x86_64 binaries with `SHA256SUMS.txt`.
+All workflows in this repository ([`ci.yml`](.github/workflows/ci.yml) and [`release.yml`](.github/workflows/release.yml)) are **pinned to exact 40-char commit SHAs** (`ci_audit.py .` passes with **`0` findings**). Local pre-commit hooks live in [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml).
 
 ---
 
-## `agyskill` CLI (16 Subcommands)
+## `agyskill` CLI (18 Subcommands)
 
-Single offline Rust binary (**3.08 MB** stripped Windows release, 4 direct crates, **zero network**, **zero `unsafe`**, **zero telemetry**):
+Single offline Rust binary (zero network requests, zero `unsafe`, zero telemetry, 4 direct crates):
+
+<details>
+<summary><strong>Click to expand all 18 subcommands &amp; live terminal output</strong></summary>
+
+<br />
 
 ```bash
-# Security, Sanitize, Lock & Upgrade Diff Gate
+# Security, Sanitize, Lock & Supply-Chain Diff Gate
 agyskill audit [path] [--format text|json|sarif] [--fail-on critical|high|medium|low|none] [--ignore-file .agyskillignore]
 agyskill sanitize [path] [--apply] [--exclude tests] [--format text|json]
 agyskill lock [path] [-o agyskill.lock.json]
 agyskill verify [agyskill.lock.json] [--path .] [--format text|json]
 agyskill diff <old_dir> <new_dir> [--exclude tests] [--format text|json]
 
-# Plugins, Scorecards, SkillBloat & Calibrated ML Routing
+# Topology Graph, Health Doctor, Plugins & Scorecards
+agyskill graph [path] [--threshold 0.15] [--format mermaid|dot|json]
+agyskill doctor [path] [--format text|json]
 agyskill bundle --profile core|security|ml|ship|writer|all --out <dir> [--with-hook] [--name <plugin>]
 agyskill report [path] [--threshold 0.25] [-o scorecard.md]
+
+# SkillBloat & Calibrated ML Routing
 agyskill budget [path] [--context-limit 128000] [--format text|json]
 agyskill collide [path] [--threshold 0.25] [--format text|json]
 agyskill route "<prompt>" [--path .] [--eval evals/triggers.json] [--top 3] [--ood-threshold 0.28]
 agyskill eval evals/triggers.json [--path .] [--ood-threshold 0.28] [--format text|json]
 
-# Authoring, Validation, Badges, Multi-IDE Export & Ecosystem Index
+# Authoring, Validation, Offline Badges, Export & Ecosystem Index
 agyskill validate [repo-root] [--format text|json]
 agyskill init <skill-name> [--dir skills] [--with-script]
 agyskill badge [path] [--kind audit|budget] [-o badge.svg]
@@ -151,26 +185,53 @@ agyskill audit  target=tests/fixtures/malicious-skill
   [HIGH    ] UNI-001 SKILL.md:10 Hidden Unicode control character detected (ZWSP U+200B).
 ```
 
+</details>
+
+### Skill Topology (Generated by `agyskill graph`)
+
+```mermaid
+graph LR
+  subgraph Security["Security & Supply Chain"]
+    skill_auditor["skill-auditor (72 tok)"]
+    sast_audit["sast-audit + AST (81 tok)"]
+    artifact_safety_re["artifact-safety-re (85 tok)"]
+    docker_ci_hardener["docker-ci-hardener + CI (70 tok)"]
+  end
+  subgraph ML["ML, AI & Research"]
+    ml_eval_lab["ml-eval-lab + metrics (69 tok)"]
+    rag_llm_architect["rag-llm-architect (66 tok)"]
+    research_cite_guard["research-cite-guard (69 tok)"]
+    skill_router["skill-router + eval (68 tok)"]
+  end
+  subgraph Ship["Build, Review & Ops"]
+    spec_plan_build["spec-plan-build (71 tok)"]
+    tdd_ship["tdd-ship (56 tok)"]
+    surgical_patch["surgical-patch (66 tok)"]
+    systematic_debug["systematic-debug (63 tok)"]
+    pr_evidence_review["pr-evidence-review (64 tok)"]
+    db_schema_guard["db-schema-guard (62 tok)"]
+    perf_profiler["perf-profiler (62 tok)"]
+    quality_gate["quality-gate (59 tok)"]
+  end
+  subgraph Craft["UI & Prose Craft"]
+    frontend_polish["frontend-polish (62 tok)"]
+    prose_de_slop["prose-de-slop + lint (60 tok)"]
+  end
+  sast_audit <-->|"cos 0.264"| skill_auditor
+  skill_auditor --> quality_gate
+  tdd_ship --> pr_evidence_review
+  ml_eval_lab --> research_cite_guard
+```
+
 ---
 
-## Verified v0.3.0 Benchmarks
+## Verified v0.4.0 Benchmarks
 
 <p align="center">
-  <img src="docs/images/benchmark-chart.svg" width="100%" alt="Verified v0.3.0 144-case LOO-CV ablation and context savings chart" />
+  <img src="docs/images/benchmark-3d.svg" width="100%" alt="3D isometric verified v0.4.0 benchmark deck" />
 </p>
 
-All metrics verified directly against this repository (CI executes on `ubuntu-latest` and `windows-latest`):
-
-- **Self-audit (`agyskill audit .`):** `70` files, **`100/100 (A)`**, `0` findings (`tests/fixtures/malicious-skill` fails exit `1`, `0/100 (F)`).
-- **Unicode sanitizer (`agyskill sanitize . --exclude tests`):** `70` scanned, `0` hidden/bidi chars.
-- **Validation & lockfile:** `18` skills (`0` errors, `0` warnings) · `agyskill.lock.json` **`PASS`** (`18` skills, `22` files, `root_digest=0a4aef69ef7f43ef`).
-- **Plugin bundle round-trip:** `agyskill bundle --profile security --with-hook` → `6` skills, `12` files, `validate` `0/0`, `audit` **`100/100 (A)`**.
-- **Token budget (`128k` window):** `1,205` always-on (`0.941%`) vs `13,007` eager (**`90.7%` saved**, `11,802` tokens avoided).
-- **Trigger collisions (`cos >= 0.25`, `153` pairs):** `0` HIGH, `0` MEDIUM, `1` LOW cross-ref (`sast-audit <-> skill-auditor`, `0.2644`).
-
-### Hard 144-Case ML Routing Ablation (`evals/triggers.json`)
-
-Strict **Leave-One-Out CV** (`126` in-domain prompts = 7 per skill + `18` out-of-domain `ABSTAIN` prompts; zero leakage):
+Strict **Leave-One-Out Cross-Validation** on [`evals/triggers.json`](evals/triggers.json) (`126` hard in-domain prompts = 7 per skill + `18` out-of-domain `ABSTAIN` prompts; zero train/test leakage):
 
 | Model | Top-1 | Top-3 | MRR | Macro-F1 |
 | --- | ---: | ---: | ---: | ---: |
@@ -179,25 +240,27 @@ Strict **Leave-One-Out CV** (`126` in-domain prompts = 7 per skill + `18` out-of
 | `Multinomial NB only` | `89.7%` | **`97.6%`** | `0.9345` | `0.8942` |
 | `Ensemble (0.60/0.30/0.10 cal)` | `91.3%` | **`97.6%`** | `0.9472` | `0.9125` |
 
-- **OOD Rejection (`thr=0.28`):** **`94.4%` (`17/18`)** &nbsp;|&nbsp; **In-Domain False-Abstain:** **`0.0%` (`0/126`)**
-- *Honest disclosure:* At 18 harder overlapping classes, `BM25 only` edged the calibrated ensemble by `+0.8%` Top-1 (`92.1%` vs `91.3%`), and 1 astronomy OOD prompt (`"next total solar eclipse"`) slipped past `0.28` at `sig=0.299`.
-- **Tests & self-checks:** `15/15` Rust unit tests (incl. NIST SHA-256 vectors, `diff` regression, `bundle` validation), `6/6` Python unittest (4 zero-dep scripts), `18/18` Node `guard_hook.js` assertions, `sast_audit.py skills/` `0` findings, `ci_audit.py . --fail-on HIGH` exit `0` (`1` LOW notice: `softprops/action-gh-release@v2` tag not SHA-pinned).
+- **OOD Rejection (`thr=0.28`):** **`94.4%` (`17/18`)** &middot; **In-Domain False-Abstain:** **`0.0%` (`0/126`)**
+- *Honest disclosure:* At 18 harder classes, `BM25 only` beat the calibrated ensemble by `+0.8%` Top-1 (`92.1%` vs `91.3%`), and 1 astronomy OOD prompt (`"next total solar eclipse"`) crossed `0.28` at `sig=0.299`.
+- **Self-checks:** `audit .` **`100/100 (A)`** &middot; `sanitize .` `0` hidden chars &middot; `validate .` `18` skills `0/0` &middot; `ci_audit.py .` **`0` findings** (SHA-pinned!) &middot; `sast_audit.py skills/` **`0` findings** &middot; `budget .` `1,205` vs `13,007` (**`90.7%` saved**).
 
 ---
 
 ## 18 Universal 80/20 Skills
 
-| Skill | Domain | Role | Helper |
+Full token, trigger, script & per-skill F1 table: **[docs/SKILLS.md](docs/SKILLS.md)**.
+
+| Skill | Domain | What It Solves | Helper |
 | --- | --- | --- | --- |
 | [`skill-auditor`](skills/skill-auditor/SKILL.md) | Security | Pre-install audit, sanitize, lockfile, `postinstall`/MCP & Lethal Trifecta | `agyskill` |
-| [`skill-router`](skills/skill-router/SKILL.md) | Meta / ML | SkillBloat budget, collisions, LOO-CV ablation, OOD & multi-IDE export | `agyskill` |
+| [`skill-router`](skills/skill-router/SKILL.md) | Meta / ML | SkillBloat budget, collisions, LOO-CV ablation, OOD, graph & export | `agyskill` |
 | [`sast-audit`](skills/sast-audit/SKILL.md) | Security | Python AST multi-hop taint (SQLi, CMDi, SSRF, TLS, JWT, path, SARIF) | [`sast_audit.py`](skills/sast-audit/scripts/sast_audit.py) |
 | [`artifact-safety-re`](skills/artifact-safety-re/SKILL.md) | Security | Authorized static binary/APK/WASM/wheel/ASAR triage (ToS-safe) | — |
-| [`docker-ci-hardener`](skills/docker-ci-hardener/SKILL.md) | DevOps / Sec | Dockerfile & GitHub Actions least-privilege & supply-chain hardening | [`ci_audit.py`](skills/docker-ci-hardener/scripts/ci_audit.py) |
+| [`docker-ci-hardener`](skills/docker-ci-hardener/SKILL.md) | DevOps / Sec | Dockerfile & GitHub Actions least-privilege & SHA-pinning | [`ci_audit.py`](skills/docker-ci-hardener/scripts/ci_audit.py) |
 | [`ml-eval-lab`](skills/ml-eval-lab/SKILL.md) | ML / Data | Leakage checks, splits, Brier/ECE, AUC, bootstrap 95% CI | [`ml_metrics.py`](skills/ml-eval-lab/scripts/ml_metrics.py) |
 | [`rag-llm-architect`](skills/rag-llm-architect/SKILL.md) | AI / LLM | Hybrid BM25+dense RAG (RRF), groundedness & injection defense | — |
-| [`research-cite-guard`](skills/research-cite-guard/SKILL.md) | Research | Zero-hallucination DOI/URL checks & claim-to-source ledgers | — |
-| [`prose-de-slop`](skills/prose-de-slop/SKILL.md) | Writing | AI-cliché, burstiness, smart-quote & hidden-char linter | [`slop_check.py`](skills/prose-de-slop/scripts/slop_check.py) |
+| [`research-cite-guard`](skills/research-cite-guard/SKILL.md) | Research | Primary-source DOI/URL checks & claim-to-source ledgers | — |
+| [`prose-de-slop`](skills/prose-de-slop/SKILL.md) | Writing | AI-buzzword, burstiness, smart-quote & hidden-char linter | [`slop_check.py`](skills/prose-de-slop/scripts/slop_check.py) |
 | [`frontend-polish`](skills/frontend-polish/SKILL.md) | UI / UX | Hierarchy, typography, WCAG 2.2 AA contrast, responsive & states | — |
 | [`pr-evidence-review`](skills/pr-evidence-review/SKILL.md) | Engineering | Adversarial PR diff review, blast radius & merge evidence | — |
 | [`systematic-debug`](skills/systematic-debug/SKILL.md) | Engineering | Evidence-first root-cause debugging loop | — |
@@ -210,13 +273,23 @@ Strict **Leave-One-Out CV** (`126` in-domain prompts = 7 per skill + `18` out-of
 
 ---
 
-## Compliance, Credits & Docs
+## Contributing
 
-- [COMPLIANCE.md](COMPLIANCE.md) — Google Antigravity Terms of Service verification matrix (official extension mechanisms only).
-- [CREDITS.md](CREDITS.md) — 19 credited open-source ecosystem repos with `2027-01-01` stars & SPDX flags (zero copied third-party skill packs).
-- [plugins/README.md](plugins/README.md) · [CHANGELOG.md](CHANGELOG.md) · [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [docs/LAUNCH_PLAYBOOK.md](docs/LAUNCH_PLAYBOOK.md)
-- [Interactive Profile Builder, Live ML Router & Security Sandbox](https://rudrasarker.is-a.dev/antigravity-skillkit/)
+Contributions are welcome — see **[CONTRIBUTING.md](CONTRIBUTING.md)**, **[ROADMAP.md](ROADMAP.md)**, and **[`good first issue` tickets](https://github.com/rudra496/antigravity-skillkit/issues?q=is%3Aopen+label%3A%22good+first+issue%22)**.
+
+```bash
+agyskill init my-skill --dir skills --with-script   # scaffold schema-valid skill
+agyskill doctor .                                    # run full local readiness check
+```
+
+- Questions & ideas: [GitHub Discussions](https://github.com/rudra496/antigravity-skillkit/discussions) · [SUPPORT.md](SUPPORT.md)
+- Open-source ecosystem credits (19 repos, verified SPDX flags): [CREDITS.md](CREDITS.md)
+- Google Antigravity ToS compliance: [COMPLIANCE.md](COMPLIANCE.md)
+- Security disclosures: [SECURITY.md](SECURITY.md)
+- Launch drafts & roadmap: [docs/DRAFT_POSTS.md](docs/DRAFT_POSTS.md) · [CHANGELOG.md](CHANGELOG.md)
 
 <div align="center">
-  <sub>MIT License &copy; 2027 <a href="https://github.com/rudra496">Rudra Sarker</a> &middot; Built for clean, auditable, low-bloat AI agent workflows.</sub>
+  <br />
+  <a href="https://github.com/rudra496/antigravity-skillkit"><strong>If SkillKit saved you from a sketchy skill or context bloat, a Star helps others find it.</strong></a><br />
+  <sub>MIT License &copy; 2027 <a href="https://github.com/rudra496">Rudra Sarker</a> &middot; <a href="https://rudrasarker.is-a.dev/antigravity-skillkit/">Live 3D Site</a></sub>
 </div>

@@ -116,7 +116,15 @@ pub fn bundle_plugin(
     fs::create_dir_all(out_dir.join("rules")).map_err(|e| e.to_string())?;
 
     let manifest = serde_json::json!({
+        "$schema": "https://antigravity.google/schemas/v1/plugin.json",
         "name": pname,
+        "displayName": pname,
+        "version": env!("CARGO_PKG_VERSION"),
+        "description": format!("Modular SkillKit '{profile}' plugin pack ({} universal 80/20 skills).", selected.len()),
+        "logo": "assets/logo.svg",
+        "suggestedPrompts": [
+            format!("Apply the {profile} skill profile workflows to inspect this workspace")
+        ],
         "author": { "name": "Rudra Sarker", "url": "https://github.com/rudra496" },
         "homepage": "https://rudrasarker.is-a.dev/antigravity-skillkit/",
         "repository": { "type": "git", "url": "https://github.com/rudra496/antigravity-skillkit" }
@@ -126,6 +134,11 @@ pub fn bundle_plugin(
         format!("{}\n", serde_json::to_string_pretty(&manifest).unwrap()),
     )
     .map_err(|e| e.to_string())?;
+    let logo_src = repo_root.join("assets").join("logo.svg");
+    if logo_src.is_file() {
+        fs::create_dir_all(out_dir.join("assets")).map_err(|e| e.to_string())?;
+        fs::copy(&logo_src, out_dir.join("assets").join("logo.svg")).map_err(|e| e.to_string())?;
+    }
 
     let mut total_files = 1usize;
     let mut skills_copied = 0usize;
