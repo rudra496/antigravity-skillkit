@@ -1,16 +1,17 @@
 <div align="center">
 
 <a href="https://rudrasarker.is-a.dev/antigravity-skillkit/">
-  <img src="docs/images/hero-3d.svg" width="100%" alt="antigravity-skillkit v0.4.0 — 3D animated architecture banner" />
+  <img src="docs/images/hero-3d.svg" width="100%" alt="antigravity-skillkit v0.4.1 — 3D animated architecture banner" />
 </a>
 
-<br /><br />
+<h1>antigravity-skillkit &mdash; Zero-Trust Security Scanner, SHA-256 Lockfile, ML Router &amp; 18 Agent Skills</h1>
 
 <p>
   <a href="https://github.com/rudra496/antigravity-skillkit/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/rudra496/antigravity-skillkit/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI status" /></a>
   <a href="https://github.com/rudra496/antigravity-skillkit/releases/latest"><img src="https://img.shields.io/github/v/release/rudra496/antigravity-skillkit?style=for-the-badge&color=0EA5E9" alt="Latest release" /></a>
   <a href="https://github.com/marketplace/actions/antigravity-skillkit-agyskill"><img src="https://img.shields.io/badge/GitHub%20Marketplace-Action%20v0.4.1-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Marketplace Action" /></a>
   <a href="https://github.com/rudra496/antigravity-skillkit/stargazers"><img src="https://img.shields.io/github/stars/rudra496/antigravity-skillkit?style=for-the-badge&color=F59E0B" alt="GitHub stars" /></a>
+  <a href="https://github.com/rudra496/antigravity-skillkit/discussions"><img src="https://img.shields.io/badge/Discussions-Open-8B5CF6?style=for-the-badge&logo=github" alt="GitHub Discussions" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/rudra496/antigravity-skillkit?style=for-the-badge&color=10B981" alt="MIT license" /></a>
   <img src="docs/images/badge-audit.svg" alt="agyskill audit 100/100 (A)" />
   <img src="docs/images/badge-budget.svg" alt="SkillBloat saved 90.7%" />
@@ -18,7 +19,11 @@
 
 <p>
   <strong>Stop installing blind <code>SKILL.md</code> dumps. Audit, sanitize, lock, diff, graph, bundle, and route with one offline Rust CLI.</strong><br />
-  18 universal 80/20 skills &middot; 6 native Antigravity plugins (<code>SkillKit</code>) &middot; 18 Rust subcommands &middot; composite GitHub Action &middot; 4 zero-dep Python scripts &middot; fail-safe <code>PreToolUse</code> hook.
+  18 universal 80/20 skills &middot; 6 native Antigravity plugins (<code>SkillKit</code>) &middot; 18 Rust subcommands &middot; <a href="https://github.com/marketplace/actions/antigravity-skillkit-agyskill">Marketplace GitHub Action</a> &middot; 4 zero-dep Python scripts &middot; fail-safe <code>PreToolUse</code> hook.
+</p>
+
+<p>
+  <sub><strong>Works with:</strong> Google Antigravity IDE &middot; Claude Code &middot; OpenAI Codex &middot; Cursor &middot; Windsurf &middot; Gemini CLI &middot; GitHub Actions</sub>
 </p>
 
 <p>
@@ -28,7 +33,8 @@
   <a href="#github-action--pre-commit"><strong>CI Action</strong></a> &nbsp;&middot;&nbsp;
   <a href="#agyskill-cli-18-subcommands"><strong>18 Commands</strong></a> &nbsp;&middot;&nbsp;
   <a href="#18-universal-8020-skills"><strong>18 Skills</strong></a> &nbsp;&middot;&nbsp;
-  <a href="#verified-v040-benchmarks"><strong>Benchmarks</strong></a> &nbsp;&middot;&nbsp;
+  <a href="#verified-benchmarks"><strong>Benchmarks</strong></a> &nbsp;&middot;&nbsp;
+  <a href="#faq"><strong>FAQ</strong></a> &nbsp;&middot;&nbsp;
   <a href="#contributing"><strong>Contribute</strong></a>
 </p>
 
@@ -48,7 +54,7 @@ Community AI agent skills (`SKILL.md` + helper scripts) behave like **executable
 2. **SkillBloat & trigger collisions:** Globally mounting 40+ skill descriptions burns baseline tokens on every turn, triggers overlapping workflows, and forces unrelated queries onto random skills.
 3. **Single-OS bash scripts:** Symlink-only installers fail on Windows without Developer Mode, omit Antigravity's native `plugin.json` / `hooks.json` / `skills.json` schema, and skip automated evaluation or tamper verification.
 
-| Capability | Plain `SKILL.md` lists | Scanner-only CLIs | `antigravity-skillkit` v0.4.0 |
+| Capability | Plain `SKILL.md` lists | Scanner-only CLIs | `antigravity-skillkit` v0.4.1 |
 | --- | :---: | :---: | :---: |
 | Offline audit + SARIF 2.1.0 + Lethal Trifecta + MCP/JS rules | No | Yes | **Yes (`audit`)** |
 | Trojan-Source bidi / ZWSP / mid-file BOM auto-sanitizer | No | Rare | **Yes (`sanitize`)** |
@@ -62,6 +68,12 @@ Community AI agent skills (`SKILL.md` + helper scripts) behave like **executable
 ---
 
 ## Quick Install
+
+| Role | Fastest 1-Command Path |
+| --- | --- |
+| **Developers** | `agy plugin install .` *(or `install.ps1 -Profile core` / `install.sh --profile core`)* |
+| **Security / AppSec** | `agyskill audit <dir> --format sarif --fail-on high` *(or Marketplace Action `@v0.4.1`)* |
+| **AI / ML & Research** | `agyskill eval evals/triggers.json` + `install.sh --profile ml` |
 
 ### Option 1: Native Antigravity Plugin (`agy` CLI)
 
@@ -184,6 +196,18 @@ agyskill audit  target=tests/fixtures/malicious-skill
   [CRITICAL] SH-001 SKILL.md:11 Remote script piped directly into an interpreter (supply-chain dropper pattern).
   [HIGH    ] PI-003 SKILL.md:8  Suspicious directive hidden inside an HTML comment.
   [HIGH    ] UNI-001 SKILL.md:10 Hidden Unicode control character detected (ZWSP U+200B).
+
+$ agyskill doctor .
+agyskill doctor [HEALTHY]  target=.
+  [PASS] tool:node    v26.4.0
+  [PASS] tool:python  Python 3.12.10
+  [PASS] tool:git     git version 2.55.0.windows.3
+  [PASS] tool:cargo   cargo 1.97.1 (c980f4866 2026-06-30)
+  [PASS] validate     18 skills, 0 errors, 0 warnings
+  [PASS] audit        100/100 (A) across 83 files
+  [PASS] unicode      0 hidden/bidi chars across 83 files
+  [PASS] lockfile     agyskill.lock.json verified (0 drift)
+  [PASS] guard_hook   live BOM stdin deny-probe succeeded
 ```
 
 </details>
@@ -226,11 +250,13 @@ graph LR
 
 ---
 
-## Verified v0.4.0 Benchmarks
+## Verified Benchmarks
 
 <p align="center">
-  <img src="docs/images/benchmark-3d.svg" width="100%" alt="3D isometric verified v0.4.0 benchmark deck" />
+  <img src="docs/images/benchmark-3d.svg" width="100%" alt="3D isometric verified benchmark deck — 144-case LOO-CV & efficiency" />
 </p>
+
+<sub>*Measured on the `v0.4.0` Rust binary; `v0.4.1` changed only `action.yml` metadata and CI workflow SHA pins.*</sub>
 
 Strict **Leave-One-Out Cross-Validation** on [`evals/triggers.json`](evals/triggers.json) (`126` hard in-domain prompts = 7 per skill + `18` out-of-domain `ABSTAIN` prompts; zero train/test leakage):
 
@@ -271,6 +297,35 @@ Full token, trigger, script & per-skill F1 table: **[docs/SKILLS.md](docs/SKILLS
 | [`db-schema-guard`](skills/db-schema-guard/SKILL.md) | Database | Zero-downtime expand-and-contract SQL migrations & rollbacks | — |
 | [`perf-profiler`](skills/perf-profiler/SKILL.md) | Performance | Measure-first latency, `EXPLAIN ANALYZE`, LCP/CWV & heap profiling | — |
 | [`quality-gate`](skills/quality-gate/SKILL.md) | Verification | Weakest-link 5-dimension review (&ge; 9.5/10 ship bar) | — |
+
+---
+
+## FAQ
+
+<details>
+<summary><strong>Are third-party <code>SKILL.md</code> files safe to install blindly?</strong></summary>
+No. Agent skill packs bundle instructions, helper scripts, MCP configs, and sometimes <code>package.json</code> <code>postinstall</code> hooks. Run <code>agyskill audit &lt;dir&gt; --fail-on high</code> and <code>agyskill sanitize &lt;dir&gt;</code> first to catch prompt injection, Trojan-Source bidi/ZWSP characters (<code>CVE-2021-42574</code>), remote shell droppers, unpinned <code>npx -y</code> MCP servers, and Lethal Trifecta combinations before mounting.
+</details>
+
+<details>
+<summary><strong>How does <code>antigravity-skillkit</code> prevent SkillBloat and context-window waste?</strong></summary>
+<code>agyskill budget</code> measures always-on frontmatter token overhead versus eager body loading, <code>agyskill collide</code> flags overlapping trigger descriptions via TF-IDF cosine similarity, and <code>agyskill bundle</code> packages lean 5&ndash;6 skill profiles (<code>core</code>, <code>security</code>, <code>ml</code>, <code>ship</code>, <code>writer</code>) instead of dumping 40+ unrelated skills into baseline context.
+</details>
+
+<details>
+<summary><strong>Does it work with Claude Code, OpenAI Codex, Cursor, Windsurf, and Gemini CLI?</strong></summary>
+Yes. All 18 skills use standard <code>SKILL.md</code> folders, and <code>agyskill export . --target cursor|windsurf|codex|agents|claude|json</code> compiles the pack directly into each tool's native rule format.
+</details>
+
+<details>
+<summary><strong>Can I run it automatically in CI / GitHub Actions with SARIF?</strong></summary>
+Yes. The published <a href="https://github.com/marketplace/actions/antigravity-skillkit-agyskill">GitHub Marketplace Action</a> (<code>rudra496/antigravity-skillkit@v0.4.1</code>) verifies lockfiles, validates skill schemas, gates on severity, and emits SARIF 2.1.0 for GitHub Code Scanning.
+</details>
+
+<details>
+<summary><strong>Does this comply with Google Antigravity Terms of Service?</strong></summary>
+Yes. It uses official extension surfaces only (<code>plugin.json</code>, <code>skills.json</code>, <code>hooks.json</code>, <code>rules/</code>) with zero OAuth/token extraction, zero proxying, and zero client binary patching. Full statement: <a href="COMPLIANCE.md">COMPLIANCE.md</a>.
+</details>
 
 ---
 
