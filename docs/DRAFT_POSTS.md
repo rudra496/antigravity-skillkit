@@ -1,6 +1,6 @@
 # Ready-to-Post Launch Drafts (Zero Slop, Verified Facts)
 
-Post manually to avoid spam flags and follow each community's self-promotion rules. Every figure below matches `v0.4.0` verified tool output.
+Post manually to avoid spam flags and follow each community's self-promotion rules. Every figure matches verified `v0.4.0` / `v0.4.1` tool output (the Rust binary and 144-case benchmark are identical between `v0.4.0` and `v0.4.1`; `v0.4.1` shortened `action.yml` to `108` chars for GitHub Marketplace).
 
 ---
 
@@ -52,8 +52,24 @@ Lead with the 3-command quick demo (`agyskill audit tests/fixtures/malicious-ski
 
 ---
 
-## 4. Awesome-List Single-Line PR Entry
+## 4. Tailored Awesome-List PR Entries (Verified 2027-01-01)
 
+### Generic Single-Line Entry
 ```markdown
 - [antigravity-skillkit](https://github.com/rudra496/antigravity-skillkit) - Offline Rust security scanner (SARIF 2.1.0, SHA-256 lockfile, Unicode sanitizer, upgrade diff gate), SkillBloat auditor, LOO-CV ML router, composite GitHub Action, and 18 universal 80/20 skills with native Antigravity plugin support (MIT).
+```
+
+### `LLMSecurity/awesome-agent-skills-security` (`## Tools & Frameworks` table)
+```markdown
+| **[antigravity-skillkit (`agyskill`)](https://github.com/rudra496/antigravity-skillkit)** | Offline zero-network Rust scanner (`MIT`) for `SKILL.md` packs with SARIF 2.1.0 output, Lethal Trifecta correlation, Trojan-Source bidi/ZWSP stripping, MCP/postinstall rules, pure-Rust FIPS 180-4 SHA-256 lockfile, upgrade regression diff gate, composite GitHub Action, and 144-case LOO-CV routing benchmark | [![GitHub](https://img.shields.io/github/stars/rudra496/antigravity-skillkit)](https://github.com/rudra496/antigravity-skillkit) |
+```
+
+### `biTQ-m/awesome-antigravity-plugins` (`### Security audits` / `### 安全审计` bilingual parity)
+English (`README.md`):
+```markdown
+- 🟢 **[SkillKit (`antigravity-skillkit`)](https://github.com/rudra496/antigravity-skillkit)** — Zero-network MIT Rust CLI (`agyskill`), native `plugin.json` bundle, fail-safe `PreToolUse` hook, and 18 universal 80/20 skills: SARIF 2.1.0 auditing, Trojan-Source Unicode sanitization, FIPS 180-4 SHA-256 lockfiles, SkillBloat token budgeting (`90.7%` saved), Mermaid/DOT overlap graphs, and composite GitHub Action. `Plugin + Hooks + Rules + Skills + CLI`
+```
+Simplified Chinese (`README_CN.md`):
+```markdown
+- 🟢 **[SkillKit (`antigravity-skillkit`)](https://github.com/rudra496/antigravity-skillkit)** — 零联网 `MIT` Rust 命令行工具（`agyskill`）、原生 `plugin.json` 插件、故障安全 `PreToolUse` Hook 与 18 个通用 80/20 技能：支持 SARIF 2.1.0 安全审计、Trojan-Source 隐藏字符清理、FIPS 180-4 SHA-256 锁文件、SkillBloat Token 审计（节省 `90.7%`）、Mermaid/DOT 依赖图与 GitHub Action。`Plugin + Hooks + Rules + Skills + CLI`
 ```

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "antigravity-skillkit (SkillKit): Offline Rust security scanner, SHA-256 lockfile, SkillBloat auditor, ML trigger router, and 18 universal 80/20 agent skills"
+message: "If you use antigravity-skillkit, agyskill, or the 144-case SKILL.md trigger benchmark in your work, please cite it using this metadata."
+type: software
+authors:
+  - given-names: Rudra
+    family-names: Sarker
+    orcid: "https://orcid.org/0009-0001-4545-0932"
+    affiliation: "Shahjalal University of Science & Technology (SUST)"
+repository-code: "https://github.com/rudra496/antigravity-skillkit"
+url: "https://rudrasarker.is-a.dev/antigravity-skillkit/"
+license: MIT
+version: "0.4.1"
+date-released: "2027-01-01"
+keywords:
+  - antigravity
+  - agent-skills
+  - skill-md
+  - security-scanner
+  - prompt-injection
+  - sarif
+  - static-analysis
+  - rust
+  - llm-evaluation
+  - supply-chain-security

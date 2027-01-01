@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.1 — 2027-01-01
+### Fixed & Maintained
+- Shortened `action.yml` `description` to `108` characters to pass GitHub Actions Marketplace's `< 125`-character validator (`README.md` example updated to `@v0.4.1`).
+- Upgraded SHA-pinned workflow actions to Node 24 releases via Dependabot (`#4`–`#8`): `actions/checkout@v7.0.1`, `actions/setup-node@v7.2.0`, `actions/upload-artifact@v7.0.2`, `actions/download-artifact@v8.0.2`, and `softprops/action-gh-release@v3.1.1`.
+- Added `CITATION.cff` (ORCID + MIT metadata) and refreshed `docs/PLUGINS.md`, `docs/LAUNCH_PLAYBOOK.md`, and `docs/DRAFT_POSTS.md` with verified Awesome-List targets.
+
 ## v0.4.0 — 2027-01-01
 ### Added
 - **2 new `agyskill` commands (`18` total, `0` new crates):**

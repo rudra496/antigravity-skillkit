@@ -38,13 +38,13 @@ agyskill audit dist/agy-security-pack --fail-on high
 
 ### Google Antigravity Plugin Marketplace
 - **Official guide:** https://antigravity.google/docs/build-plugins
-- **Partner intake form:** https://forms.gle/2EX5RFYPoJe1UgxR9
+- **Partner intake form:** https://forms.gle/2EX5RFYPoJe1UgxR9 *(submitted for `SkillKit`)*
 - **Checklist:** `name: "skillkit"` (does not start with `Antigravity`/`Gemini`/`Claude`/`Cursor`), `displayName: "SkillKit"`, `version`, `description`, `logo: "assets/logo.svg"`, `suggestedPrompts`, `author`, `README.md`, and `agy plugin validate --strict .` exiting `0`.
 
 ### GitHub Actions Marketplace (`action.yml`)
-1. Open https://github.com/rudra496/antigravity-skillkit/releases/tag/v0.4.0 → **Edit release**.
-2. Check **Publish this release to the GitHub Marketplace** (validates `action.yml` metadata: `name`, `description`, `branding.icon: shield`, `branding.color: blue`).
-3. Choose categories **Security** and **Code quality**, then save.
+1. Open https://github.com/rudra496/antigravity-skillkit/releases/tag/v0.4.1 → **Edit release**.
+2. Check **Publish this Action to the GitHub Marketplace** (validates `action.yml` metadata: `name`, `108`-char `description`, `branding.icon: shield`, `branding.color: blue`, `README.md`).
+3. Choose categories **Security** (primary) and **Code quality** (secondary), then save.
 
 ## 4. Export to Other AI Coding Agents
 
