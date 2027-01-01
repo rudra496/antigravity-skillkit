@@ -16,7 +16,7 @@
 </p>
 
 <p>
-  <a href="https://rudra496.github.io/antigravity-skillkit/"><strong>Interactive Builder &amp; Sandbox</strong></a> &nbsp;&middot;&nbsp;
+  <a href="https://rudrasarker.is-a.dev/antigravity-skillkit/"><strong>Interactive Builder &amp; Sandbox</strong></a> &nbsp;&middot;&nbsp;
   <a href="#quick-install"><strong>Install</strong></a> &nbsp;&middot;&nbsp;
   <a href="#github-action--pre-commit"><strong>CI Action</strong></a> &nbsp;&middot;&nbsp;
   <a href="#agyskill-cli-16-subcommands"><strong>16 Commands</strong></a> &nbsp;&middot;&nbsp;
@@ -215,7 +215,7 @@ Strict **Leave-One-Out CV** (`126` in-domain prompts = 7 per skill + `18` out-of
 - [COMPLIANCE.md](COMPLIANCE.md) — Google Antigravity Terms of Service verification matrix (official extension mechanisms only).
 - [CREDITS.md](CREDITS.md) — 19 credited open-source ecosystem repos with `2027-01-01` stars & SPDX flags (zero copied third-party skill packs).
 - [plugins/README.md](plugins/README.md) · [CHANGELOG.md](CHANGELOG.md) · [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [docs/LAUNCH_PLAYBOOK.md](docs/LAUNCH_PLAYBOOK.md)
-- [Interactive Profile Builder, Live ML Router & Security Sandbox](https://rudra496.github.io/antigravity-skillkit/)
+- [Interactive Profile Builder, Live ML Router & Security Sandbox](https://rudrasarker.is-a.dev/antigravity-skillkit/)
 
 <div align="center">
   <sub>MIT License &copy; 2027 <a href="https://github.com/rudra496">Rudra Sarker</a> &middot; Built for clean, auditable, low-bloat AI agent workflows.</sub>

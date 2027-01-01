@@ -91,6 +91,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $bin audit tests/fixtures/malicious-skill --fail-on high
           if ($LASTEXITCODE -eq 0) { throw "malicious fixture unexpectedly passed" }
+          $global:LASTEXITCODE = 0
           $tmp = Join-Path $env:RUNNER_TEMP "agy-install-test"
           & .\install.ps1 -Profile ship -Target $tmp
           if ((Get-ChildItem -Directory $tmp).Count -ne 6) { throw "expected 6 ship skills" }

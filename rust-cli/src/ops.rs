@@ -118,7 +118,7 @@ pub fn bundle_plugin(
     let manifest = serde_json::json!({
         "name": pname,
         "author": { "name": "Rudra Sarker", "url": "https://github.com/rudra496" },
-        "homepage": "https://rudra496.github.io/antigravity-skillkit/",
+        "homepage": "https://rudrasarker.is-a.dev/antigravity-skillkit/",
         "repository": { "type": "git", "url": "https://github.com/rudra496/antigravity-skillkit" }
     });
     fs::write(
