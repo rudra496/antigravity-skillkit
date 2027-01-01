@@ -9,6 +9,7 @@
 <p>
   <a href="https://github.com/rudra496/antigravity-skillkit/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/rudra496/antigravity-skillkit/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI status" /></a>
   <a href="https://github.com/rudra496/antigravity-skillkit/releases/latest"><img src="https://img.shields.io/github/v/release/rudra496/antigravity-skillkit?style=for-the-badge&color=0EA5E9" alt="Latest release" /></a>
+  <a href="https://github.com/marketplace/actions/antigravity-skillkit-agyskill"><img src="https://img.shields.io/badge/GitHub%20Marketplace-Action%20v0.4.1-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Marketplace Action" /></a>
   <a href="https://github.com/rudra496/antigravity-skillkit/stargazers"><img src="https://img.shields.io/github/stars/rudra496/antigravity-skillkit?style=for-the-badge&color=F59E0B" alt="GitHub stars" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/rudra496/antigravity-skillkit?style=for-the-badge&color=10B981" alt="MIT license" /></a>
   <img src="docs/images/badge-audit.svg" alt="agyskill audit 100/100 (A)" />

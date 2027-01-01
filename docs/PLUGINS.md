@@ -42,6 +42,7 @@ agyskill audit dist/agy-security-pack --fail-on high
 - **Checklist:** `name: "skillkit"` (does not start with `Antigravity`/`Gemini`/`Claude`/`Cursor`), `displayName: "SkillKit"`, `version`, `description`, `logo: "assets/logo.svg"`, `suggestedPrompts`, `author`, `README.md`, and `agy plugin validate --strict .` exiting `0`.
 
 ### GitHub Actions Marketplace (`action.yml`)
+- **Live listing (`v0.4.1`):** https://github.com/marketplace/actions/antigravity-skillkit-agyskill *(categories: `security`, `code-quality`)*
 1. Open https://github.com/rudra496/antigravity-skillkit/releases/tag/v0.4.1 → **Edit release**.
 2. Check **Publish this Action to the GitHub Marketplace** (validates `action.yml` metadata: `name`, `108`-char `description`, `branding.icon: shield`, `branding.color: blue`, `README.md`).
 3. Choose categories **Security** (primary) and **Code quality** (secondary), then save.
