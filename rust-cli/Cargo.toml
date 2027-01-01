@@ -1,8 +1,8 @@
 [package]
 name = "agyskill"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "Security scanner, SkillBloat token-budget auditor, ML trigger-collision router (BM25 + TF-IDF + Naive Bayes), and Antigravity plugin validator for AI agent skills (SKILL.md)."
+description = "Security scanner, Unicode sanitizer, SHA-256 lockfile verifier, SkillBloat token auditor, ML trigger router (BM25 + TF-IDF + Naive Bayes + OOD abstention), and multi-agent exporter for AI agent skills (SKILL.md)."
 license = "MIT"
 repository = "https://github.com/rudra496/antigravity-skillkit"
 keywords = ["antigravity", "agent-skills", "skill-md", "security-scanner", "sarif"]

@@ -1,0 +1,200 @@
+{
+  "lockfile_version": 1,
+  "generator": "agyskill 0.2.0",
+  "root": ".",
+  "skill_count": 12,
+  "total_files": 14,
+  "root_digest": "8b9c7955623abdd4b4de55af32e483c78cb497a99fb8f55d256fb96a3270936d",
+  "skills": {
+    "artifact-safety-re": {
+      "name": "artifact-safety-re",
+      "digest": "cb37cef3bbb9b6ee7ca0e83a371189b53b2085c17e89fb1eebdd127cd647b9fe",
+      "frontmatter_tokens": 85,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 2050,
+          "sha256": "e5636a99d0641218253a3396ff661401fa87b107fe3da222bddf7fff42af06c2"
+        }
+      ]
+    },
+    "ml-eval-lab": {
+      "name": "ml-eval-lab",
+      "digest": "26cc1d61ec3d1bd137eb1c5574ca5efc4d99533b47c33feffe86bf91ba9f39cc",
+      "frontmatter_tokens": 69,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 2003,
+          "sha256": "5162b3bb47f52fd7b4321f5e7a5468a9a2e6264de2db9d441bebb158cd12ac4f"
+        },
+        {
+          "path": "scripts/ml_metrics.py",
+          "bytes": 8010,
+          "sha256": "81bf4492efcafd269658b3f9a93b5f4cf4cf6e7abaf4efee9fda3419c2840dc4"
+        }
+      ]
+    },
+    "perf-profiler": {
+      "name": "perf-profiler",
+      "digest": "094ee9c049e99247ba831e767e4e27bfe69545a6bd1fd2a700d696304a499974",
+      "frontmatter_tokens": 62,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1618,
+          "sha256": "0c688c28079a3f82ff5a5405b63d0ee3e5df9e11d0db25d08c4b4f654f47d0c6"
+        }
+      ]
+    },
+    "quality-gate": {
+      "name": "quality-gate",
+      "digest": "e96f3b77fbc8a4fd6724533d6f3d775da6c6a44755b6e56322345f980dd100d2",
+      "frontmatter_tokens": 59,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1620,
+          "sha256": "5009bdd13dd18a1aacdb294481d2921589a55b3a57359ee526adaa357e41ec3b"
+        }
+      ]
+    },
+    "rag-llm-architect": {
+      "name": "rag-llm-architect",
+      "digest": "1594feb41db5ff2cfe0dd3eca1543c72227edb0c9df644018ab215dfdfa6f065",
+      "frontmatter_tokens": 66,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1839,
+          "sha256": "b1ff9606c378cc6cbd6f23e9a5cb46b5d284015ea9762b7ceab9d2ef3f36a536"
+        }
+      ]
+    },
+    "sast-audit": {
+      "name": "sast-audit",
+      "digest": "19a187610776ce9de35a45b9e24acaa71b9e594d799e624c7f5abe74787c00fc",
+      "frontmatter_tokens": 81,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 2064,
+          "sha256": "22bbf27d9876918f0b1c89366d7324532c450a9162bc5111fec0bf74fd5ab9a8"
+        },
+        {
+          "path": "scripts/sast_audit.py",
+          "bytes": 15824,
+          "sha256": "e0954050a57d2fa8fab37ad158334070ff04807606857bb55c4ff747ea65787f"
+        }
+      ]
+    },
+    "skill-auditor": {
+      "name": "skill-auditor",
+      "digest": "d0f60146ed9b061d74f1e7142282c8565a8fedbd97e3a16f6ead4f5fb15d905c",
+      "frontmatter_tokens": 72,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 2694,
+          "sha256": "7f86669ab271aca17525db811a2aa74264672d22357dc41fb70d4a98e673632d"
+        }
+      ]
+    },
+    "skill-router": {
+      "name": "skill-router",
+      "digest": "d9e7fcce57f1f3d9e45dbf9b70a81ea23a8239b90564beb7bfbc181e1aad2069",
+      "frontmatter_tokens": 68,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1908,
+          "sha256": "4afb2b251394c06b6767ef52de10db5d4509c30353a23c38fdb472cd67864497"
+        }
+      ]
+    },
+    "spec-plan-build": {
+      "name": "spec-plan-build",
+      "digest": "469ac43c86cba67e7beabf82a52ae6db24d05dafca3c05cf2972c9d9425bdedf",
+      "frontmatter_tokens": 71,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1497,
+          "sha256": "10ab532d387533cde784312ca2ac491f6bbc5c4b8d5240e3bd5a0607439e3ca0"
+        }
+      ]
+    },
+    "surgical-patch": {
+      "name": "surgical-patch",
+      "digest": "6eae7e3aba816261deeafad08c4d422984625bf00770ad9d9653ab852cad2ef6",
+      "frontmatter_tokens": 66,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1474,
+          "sha256": "32825a42e8a57a51ef6c22296ff8b94dd5b257497b98015f20ad132bffbcc8b0"
+        }
+      ]
+    },
+    "systematic-debug": {
+      "name": "systematic-debug",
+      "digest": "e6d4a9fc1051aaabac87e424493f9e6cb905f949aacd90904a9aa82a7fd7cca8",
+      "frontmatter_tokens": 63,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1736,
+          "sha256": "1a54604f8a7a102333f931c63090e7c4d9a7ca1f5ac7ca448885ccc075e7b1ed"
+        }
+      ]
+    },
+    "tdd-ship": {
+      "name": "tdd-ship",
+      "digest": "81754fcc1d8702f80122761770c090c8ad70fcd672365f6484ad24450858efc0",
+      "frontmatter_tokens": 56,
+      "trust_score": 100,
+      "grade": "A",
+      "findings": 0,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 1412,
+          "sha256": "4479dce5bee7aee3449c4061e3f912e1039e99363fc3a0d329e698f72c4c4086"
+        }
+      ]
+    }
+  }
+}

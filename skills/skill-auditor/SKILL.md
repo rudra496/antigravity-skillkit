@@ -27,8 +27,12 @@ Treat every external `SKILL.md` package as an **executable dependency**, never a
    - `SH-001..006`: Remote curl-to-shell droppers, PowerShell download-and-execute cradles, `-EncodedCommand`, destructive root/home deletes, and `/tmp` staging.
    - `EX-001..004`: Hardcoded tokens/private keys, credential paths paired with outbound HTTP, Discord webhooks.
    - `LT-001`: **Lethal Trifecta** — simultaneous private-data access + untrusted external input + outbound egress.
-   - `SA-001..006`: Unsafe `pickle`, `yaml.load` without `SafeLoader`, `shell=True`, `os.system`, weak MD5/SHA1.
-3. **Manual script & license gate:**
+   - `SA-001..010`: Unsafe `pickle`, `yaml.load`, `shell=True`, `os.system`, `child_process.exec`, `new Function`, weak crypto, disabled TLS, raw HTML sinks.
+   - `SC-001` & `MC-001/002`: Suspicious `package.json` `postinstall`/`preinstall` hooks and unpinned `npx -y` or `0.0.0.0` MCP configs.
+3. **Sanitize, lock & pin approved skills:**
+   - Strip hidden/Trojan-Source bidi Unicode: `agyskill sanitize "<path>" --apply`.
+   - Pin SHA-256 supply-chain lockfile: `agyskill lock "<skills-dir>" -o agyskill.lock.json` and check drift via `agyskill verify`.
+4. **Manual script & license gate:**
    - Read every file in `scripts/`, `hooks.json`, and `install.sh` / `install.ps1` directly.
    - Confirm SPDX license matches intended use (flag `NOASSERTION` and `CC BY-NC 4.0` docs for commercial projects).
 4. **Decision matrix:**

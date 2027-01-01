@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Unit tests for bundled Python scripts (sast_audit.py and ml_metrics.py)."""
+"""Unit tests for bundled Python scripts (sast_audit.py v0.2.0 and ml_metrics.py)."""
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 import tempfile
 import unittest
@@ -25,32 +26,45 @@ ml = load_module("ml_metrics", ROOT / "skills" / "ml-eval-lab" / "scripts" / "ml
 
 
 class TestSastAudit(unittest.TestCase):
-    def test_detects_vulns(self) -> None:
+    def test_detects_vulns_and_two_hop_sqli(self) -> None:
         sample = "\n".join([
-            "import os, pickle, hashlib, subprocess, yaml, requests",
-            "def route(user_id, url, cur):",
-            "    cur.execute(f'SELECT * FROM users WHERE id = {user_id}')",
+            "import os, pickle, hashlib, subprocess, yaml, requests, jwt",
+            "def route(user_id, url, fname, cur, tok):",
+            "    sql = 'SELECT * FROM users WHERE id = %s' % user_id",
+            "    cur.execute(sql)",
             "    os.system('echo ' + user_id)",
             "    subprocess.run('ls', shell=True)",
             "    pickle.loads(b'x')",
             "    yaml.load('a: 1')",
             "    hashlib.md5(b'pw')",
-            "    requests.get(url)",
+            "    requests.get(url, verify=False)",
+            "    jwt.decode(tok, options={'verify_signature': False}, algorithms=['none'])",
+            "    return open(fname).read()",
         ])
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "vuln.py"
             p.write_text(sample, encoding="utf-8")
-            ids = {f.rule_id for f in sast.audit_file(p)}
-        for expected in ("SQLI-001", "CMDI-001", "CMDI-002", "DESER-001", "DESER-002", "CRYPTO-001", "SSRF-001"):
+            findings = sast.audit_file(p)
+            ids = {f.rule_id for f in findings}
+        for expected in (
+            "SQLI-001", "CMDI-001", "CMDI-002", "DESER-001", "DESER-002",
+            "CRYPTO-001", "SSRF-001", "TLS-001", "JWT-001", "JWT-002", "PATH-001",
+        ):
             self.assertIn(expected, ids)
+        sarif = json.loads(sast.render_sarif(findings))
+        self.assertEqual(sarif["version"], "2.1.0")
+        self.assertGreaterEqual(len(sarif["runs"][0]["results"]), 11)
 
     def test_clean_code_has_no_findings(self) -> None:
         sample = "\n".join([
             "import hashlib, subprocess, yaml",
-            "def ok(cur, uid):",
+            "from pathlib import Path",
+            "def ok(cur, uid, base, name):",
             "    cur.execute('SELECT id FROM users WHERE id = ?', (uid,))",
             "    subprocess.run(['echo', 'hi'], shell=False, check=True)",
             "    yaml.load('a: 1', Loader=yaml.SafeLoader)",
+            "    safe_p = (Path(base) / name).resolve()",
+            "    _ = safe_p",
             "    return hashlib.sha256(b'pw').hexdigest()",
         ])
         with tempfile.TemporaryDirectory() as td:

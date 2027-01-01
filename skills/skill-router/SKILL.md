@@ -31,10 +31,11 @@ Prevent **SkillBloat** (baseline context burn) and **trigger collisions** (skill
    ```bash
    agyskill eval evals/triggers.json --path "<skills-root>"
    ```
-   Review `Top-1 Accuracy`, `Top-3 Recall`, `MRR`, `Macro-F1`, and every misclassified prompt.
-4. **Validate manifests & relative links:**
+   Review `BM25 only`, `TF-IDF Cosine only`, `Multinomial NB only`, and `Ensemble` ablation metrics alongside OOD rejection rate, `Top-1`, `Top-3`, `MRR`, `Macro-F1`, and misclassified prompts.
+4. **Validate manifests, export rules & verify links:**
    ```bash
    agyskill validate "<repo-root>"
+   agyskill export "<repo-root>" --target cursor
    ```
 
 ## Validation

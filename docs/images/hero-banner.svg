@@ -19,18 +19,18 @@
   <circle cx="1090" cy="95" r="210" fill="#0EA5E9" opacity="0.10"/>
   <circle cx="180" cy="360" r="180" fill="#10B981" opacity="0.09"/>
   <rect x="64" y="62" width="232" height="32" rx="16" fill="#0F2942" stroke="#38BDF8" stroke-opacity="0.5"/>
-  <text x="180" y="83" fill="#7DD3FC" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" text-anchor="middle" font-weight="600">OPEN SOURCE · MIT · v0.1.0</text>
+  <text x="180" y="83" fill="#7DD3FC" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" text-anchor="middle" font-weight="600">OPEN SOURCE · MIT · v0.2.0</text>
   <text x="64" y="168" fill="#F8FAFC" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5">antigravity-skillkit</text>
   <rect x="64" y="186" width="380" height="4" rx="2" fill="url(#accent)"/>
   <text x="64" y="236" fill="#CBD5E1" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="24" font-weight="400">Audit third-party skills. Kill SkillBloat. Route with real ML.</text>
   <text x="64" y="272" fill="#94A3B8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18">Zero-trust Rust CLI (agyskill) · PreToolUse command guard · 12 universal 80/20 skills</text>
   <g transform="translate(64,316)" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="14" font-weight="600">
     <rect x="0" y="0" width="182" height="42" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5"/>
-    <text x="91" y="26" fill="#7DD3FC" text-anchor="middle">SARIF 2.1.0 Audit</text>
+    <text x="91" y="26" fill="#7DD3FC" text-anchor="middle">SARIF + SHA-256</text>
     <rect x="198" y="0" width="218" height="42" rx="8" fill="#0F172A" stroke="#22D3EE" stroke-opacity="0.5"/>
-    <text x="307" y="26" fill="#67E8F9" text-anchor="middle">BM25 + TF-IDF + NB</text>
+    <text x="307" y="26" fill="#67E8F9" text-anchor="middle">ML Ablation + OOD</text>
     <rect x="432" y="0" width="208" height="42" rx="8" fill="#0F172A" stroke="#34D399" stroke-opacity="0.5"/>
-    <text x="536" y="26" fill="#6EE7B7" text-anchor="middle">Windows + POSIX</text>
+    <text x="536" y="26" fill="#6EE7B7" text-anchor="middle">Sanitize + Export</text>
     <rect x="656" y="0" width="224" height="42" rx="8" fill="#0F172A" stroke="#94A3B8" stroke-opacity="0.4"/>
     <text x="768" y="26" fill="#E2E8F0" text-anchor="middle">Antigravity ToS-Safe</text>
   </g>
